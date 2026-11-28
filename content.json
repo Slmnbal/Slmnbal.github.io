@@ -1,0 +1,919 @@
+{
+  "meta": {
+    "title": {
+      "en": "Selman Bal – Data Analyst & Data Scientist",
+      "tr": "Selman Bal – Veri Analisti ve Veri Bilimci"
+    },
+    "description": {
+      "en": "Portfolio of Selman Bal, Data Analyst and Data Scientist: SQL, Python, reporting automation and BI on large operational data, plus a flight delay forecasting project built on public data.",
+      "tr": "Veri analisti ve veri bilimci Selman Bal'ın portföyü: büyük operasyonel veride SQL, Python, rapor otomasyonu ve BI; ayrıca kamu verisiyle geliştirilmiş uçuş gecikmesi tahmini projesi."
+    },
+    "lang_toggle_label": {
+      "en": "Türkçe",
+      "tr": "English"
+    }
+  },
+  "ui": {
+    "skip_to_content": {
+      "en": "Skip to content",
+      "tr": "İçeriğe geç"
+    },
+    "problem": {
+      "en": "Problem",
+      "tr": "Problem"
+    },
+    "approach": {
+      "en": "Approach",
+      "tr": "Yaklaşım"
+    },
+    "results": {
+      "en": "Results",
+      "tr": "Sonuçlar"
+    },
+    "limitations_label": {
+      "en": "Limitations",
+      "tr": "Sınırlılıklar"
+    },
+    "links": {
+      "en": "Links",
+      "tr": "Bağlantılar"
+    },
+    "evidence": {
+      "en": "What it shows",
+      "tr": "Neyi gösteriyor"
+    },
+    "skills_shown_in": {
+      "en": "Shown in",
+      "tr": "Gösterildiği yer"
+    },
+    "external_link_hint": {
+      "en": "opens in a new tab",
+      "tr": "yeni sekmede açılır"
+    },
+    "evidence_legend": {
+      "en": "Evidence on this site",
+      "tr": "Kanıtı bu sitede"
+    },
+    "theme_dark": {
+      "en": "Dark theme",
+      "tr": "Koyu tema"
+    },
+    "theme_light": {
+      "en": "Light theme",
+      "tr": "Açık tema"
+    },
+    "language": {
+      "en": "Language",
+      "tr": "Dil"
+    },
+    "sections": {
+      "en": "Sections",
+      "tr": "Bölümler"
+    },
+    "load_error": {
+      "en": "The content could not be loaded. Please try again later, or reach me on GitHub (github.com/Slmnbal) or LinkedIn (linkedin.com/in/selman-bal-069598222).",
+      "tr": "İçerik yüklenemedi. Lütfen daha sonra tekrar deneyin ya da bana GitHub (github.com/Slmnbal) veya LinkedIn (linkedin.com/in/selman-bal-069598222) üzerinden ulaşın."
+    },
+    "opens_new_tab": {
+      "en": "opens in a new tab",
+      "tr": "yeni sekmede açılır"
+    }
+  },
+  "nav": [
+    {
+      "id": "about",
+      "label": {
+        "en": "About",
+        "tr": "Hakkımda"
+      }
+    },
+    {
+      "id": "featured",
+      "label": {
+        "en": "Featured project",
+        "tr": "Öne çıkan proje"
+      }
+    },
+    {
+      "id": "projects",
+      "label": {
+        "en": "Other projects",
+        "tr": "Diğer projeler"
+      }
+    },
+    {
+      "id": "experience",
+      "label": {
+        "en": "Experience",
+        "tr": "Deneyim"
+      }
+    },
+    {
+      "id": "skills",
+      "label": {
+        "en": "Skills",
+        "tr": "Beceriler"
+      }
+    },
+    {
+      "id": "education",
+      "label": {
+        "en": "Education",
+        "tr": "Eğitim"
+      }
+    },
+    {
+      "id": "contact",
+      "label": {
+        "en": "Contact",
+        "tr": "İletişim"
+      }
+    }
+  ],
+  "hero": {
+    "name": "Selman Bal",
+    "eyebrow": {
+      "en": "Data Analyst · Data Scientist",
+      "tr": "Veri Analisti · Veri Bilimci"
+    },
+    "kpis": [
+      {
+        "value": {
+          "en": "5.5M+",
+          "tr": "5,5M+"
+        },
+        "label": {
+          "en": "subscribers' operational data analyzed",
+          "tr": "abonenin operasyonel verisi analiz edildi"
+        },
+        "href": "#experience"
+      },
+      {
+        "value": {
+          "en": "15+",
+          "tr": "15+"
+        },
+        "label": {
+          "en": "recurring reports automated and improved",
+          "tr": "periyodik rapor otomatikleştirildi ve iyileştirildi"
+        },
+        "href": "#experience"
+      },
+      {
+        "value": {
+          "en": "0.712",
+          "tr": "0,712"
+        },
+        "label": {
+          "en": "ROC-AUC on the final test",
+          "tr": "Son testte ROC-AUC"
+        },
+        "detail": {
+          "en": "Flight delay model · 13.7M flights",
+          "tr": "Uçuş gecikmesi modeli · 13,7M uçuş"
+        },
+        "href": "#featured"
+      }
+    ],
+    "headline": {
+      "en": "Data analyst and data scientist turning operational data into forecasts and decisions.",
+      "tr": "Operasyonel veriyi tahmine ve karara dönüştüren veri analisti ve veri bilimci."
+    },
+    "subline": {
+      "en": "Data Analyst @ BEDAŞ · SQL · Python · Machine Learning · Forecasting · Power BI",
+      "tr": "BEDAŞ'ta Data Analyst · SQL · Python · Makine Öğrenmesi · Tahmin · Power BI"
+    },
+    "summary": {
+      "en": "Industrial engineer working with operational data on 5.5M+ subscribers: SQL, Python, ETL, report automation and BI. I build forecasting and machine learning models with time-based validation and calibration, and use optimization to support decisions.",
+      "tr": "Endüstri mühendisiyim; 5,5 milyondan fazla abonenin operasyonel verisiyle SQL, Python, ETL, rapor otomasyonu ve BI ile çalışıyorum. Tahmin ve makine öğrenmesi modellerini zamana dayalı doğrulama ve kalibrasyonla geliştiriyor, karar desteği için optimizasyondan yararlanıyorum."
+    },
+    "buttons": [
+      {
+        "id": "cv",
+        "label": {
+          "en": "Download CV (PDF)",
+          "tr": "CV indir (PDF)"
+        },
+        "href": {
+          "en": "assets/Selman_Bal_CV_English.pdf",
+          "tr": "assets/Selman_Bal_CV_Turkce.pdf"
+        }
+      },
+      {
+        "id": "github",
+        "label": {
+          "en": "GitHub",
+          "tr": "GitHub"
+        },
+        "href": "https://github.com/Slmnbal"
+      },
+      {
+        "id": "linkedin",
+        "label": {
+          "en": "LinkedIn",
+          "tr": "LinkedIn"
+        },
+        "href": "https://www.linkedin.com/in/selman-bal-069598222/"
+      },
+      {
+        "id": "featured",
+        "label": {
+          "en": "See featured project",
+          "tr": "Öne çıkan projeye bak"
+        },
+        "href": "#featured"
+      }
+    ]
+  },
+  "featured": {
+    "label": {
+      "en": "Featured project",
+      "tr": "Öne çıkan proje"
+    },
+    "title": {
+      "en": "Flight Delay Forecasting & Schedule Buffer Optimization",
+      "tr": "Flight Delay Forecasting & Schedule Buffer Optimization"
+    },
+    "meta_line": {
+      "en": "Personal project · 2026 · Public data: US DOT BTS and IEM METAR",
+      "tr": "Kişisel proje · 2026 · Kamu verisi: US DOT BTS ve IEM METAR"
+    },
+    "summary": {
+      "en": "A model that estimates, two hours before departure, the risk that a flight arrives late, and an optimization step that turns that estimate into a schedule buffer decision.",
+      "tr": "Kalkıştan iki saat önce bir uçuşun geç varma riskini tahmin eden bir model ve bu tahmini tarife tamponu kararına çeviren bir optimizasyon adımı."
+    },
+    "problem": {
+      "en": "How much can a forecast made two hours before departure tell us about late arrival, and can that forecast support a schedule buffer decision?",
+      "tr": "Kalkıştan iki saat önce yapılan bir tahmin geç varış hakkında ne kadar bilgi verir ve bu tahmin tarife tamponu kararını destekleyebilir mi?"
+    },
+    "approach": {
+      "en": "LightGBM models on 13.7M flights across 30 US airports (Sep 2023 – Aug 2026), with time-based validation and leakage controls. Probabilities are calibrated and paired with conformal intervals. A newsvendor model and LP/MILP (Pyomo, HiGHS) then choose the buffer.",
+      "tr": "30 ABD havalimanında 13,7 milyon uçuş (Eyl 2023 – Ağu 2026) üzerinde LightGBM modelleri; zamana dayalı doğrulama ve sızıntı kontrolleriyle. Olasılıklar kalibre edildi ve conformal aralıklarla birlikte sunuldu. Tamponu newsvendor modeli ve LP/MILP (Pyomo, HiGHS) belirliyor."
+    },
+    "results": [
+      {
+        "id": "accuracy",
+        "value": {
+          "en": "0.712",
+          "tr": "0,712"
+        },
+        "label": {
+          "en": "ROC-AUC on the final test",
+          "tr": "Son testte ROC-AUC"
+        },
+        "text": {
+          "en": "ROC-AUC 0.712 on a pre-registered, one-shot final test of 2.37M flights (Mar–Aug 2026).",
+          "tr": "Önceden kayıtlı, tek seferlik son testte (2,37 milyon uçuş, Mar–Ağu 2026) ROC-AUC 0,712."
+        }
+      },
+      {
+        "id": "baseline",
+        "value": {
+          "en": "+0.056",
+          "tr": "+0,056"
+        },
+        "label": {
+          "en": "vs. historical baseline",
+          "tr": "geçmişe dayalı baz kurala göre"
+        },
+        "text": {
+          "en": "+0.056 ROC-AUC over a historical baseline rule (95% CI +0.050 to +0.061).",
+          "tr": "Geçmişe dayalı baz kurala göre +0,056 ROC-AUC (%95 güven aralığı +0,050 – +0,061)."
+        }
+      },
+      {
+        "id": "weather",
+        "value": {
+          "en": "~2/3",
+          "tr": "~2/3"
+        },
+        "label": {
+          "en": "of the gain from weather",
+          "tr": "kazanç hava bilgisinden"
+        },
+        "text": {
+          "en": "About two thirds of the gain over the baseline comes from weather data.",
+          "tr": "Baz kurala göre kazancın yaklaşık üçte ikisi hava bilgisinden geliyor."
+        }
+      },
+      {
+        "id": "buffer",
+        "value": {
+          "en": "26% → 15%",
+          "tr": "%26 → %15"
+        },
+        "label": {
+          "en": "late arrivals with a ~21 min buffer",
+          "tr": "~21 dk tamponla geç varış"
+        },
+        "text": {
+          "en": "On the held-out test period (Mar–Aug 2026), a ~21-minute buffer under an assumed cost ratio (a late minute costs 4 times an idle minute) lowers late arrivals from 26% to 15%.",
+          "tr": "Ayrılmış test döneminde (Mar–Ağu 2026), varsayılan bir maliyet oranıyla (bir geç dakika, bir boş dakikadan 4 kat pahalı) yaklaşık 21 dakikalık tampon geç varışları %26'dan %15'e indiriyor."
+        }
+      },
+      {
+        "id": "reliability",
+        "text": {
+          "en": "Calibrated probabilities and conformal delay intervals, so predictions come with an uncertainty range.",
+          "tr": "Kalibre edilmiş olasılıklar ve conformal gecikme aralıkları; tahminler bir belirsizlik aralığıyla birlikte sunuluyor."
+        }
+      },
+      {
+        "id": "engineering",
+        "text": {
+          "en": "700+ automated tests, GitHub Actions CI and a model card.",
+          "tr": "700'den fazla otomatik test, GitHub Actions CI ve model kartı."
+        }
+      }
+    ],
+    "limitations": {
+      "en": "At an equal buffer budget the model performs about the same as a simple rule, and 5 of 7 pre-set criteria were met. Both are reported in the project.",
+      "tr": "Eşit tampon bütçesinde model, basit bir kuralla yaklaşık aynı sonucu veriyor; önceden belirlenen 7 ölçütten 5'i karşılandı. İkisi de projede açıkça raporlanıyor."
+    },
+    "image": {
+      "src": {
+        "en": "assets/featured-map-en.jpg",
+        "tr": "assets/featured-map-tr.jpg"
+      },
+      "width": 1600,
+      "height": 760,
+      "alt": {
+        "en": "Presentation slide: map of 30 US airports coloured by late-arrival rate (17.3%–32.5%), with route arcs from Chicago O'Hare.",
+        "tr": "Sunum slaytı: 30 ABD havalimanının geç varış oranına göre renklendirildiği harita (%17,3–%32,5) ve Chicago O'Hare'den çıkan rotalar."
+      },
+      "caption": {
+        "en": "Slide from the project presentation: late-arrival rates by airport.",
+        "tr": "Proje sunumundan bir slayt: havalimanlarına göre geç varış oranları."
+      }
+    },
+    "disclaimer": {
+      "en": "Based on public data; not affiliated with any airline.",
+      "tr": "Kamu verisine dayanır; hiçbir havayoluyla bağlantılı değildir."
+    },
+    "links": [
+      {
+        "id": "demo",
+        "label": {
+          "en": "Demo",
+          "tr": "Demo"
+        },
+        "href": "https://huggingface.co/spaces/balselman/flight-delay-explorer"
+      },
+      {
+        "id": "presentation",
+        "label": {
+          "en": "Presentation",
+          "tr": "Sunum"
+        },
+        "href": "https://slmnbal.github.io/flight-delay-forecasting/sunum/"
+      },
+      {
+        "id": "code",
+        "label": {
+          "en": "Code",
+          "tr": "Kod"
+        },
+        "href": "https://github.com/Slmnbal/flight-delay-forecasting"
+      },
+      {
+        "id": "results",
+        "label": {
+          "en": "Results site",
+          "tr": "Sonuç sitesi"
+        },
+        "href": "https://slmnbal.github.io/flight-delay-forecasting/"
+      },
+      {
+        "id": "model",
+        "label": {
+          "en": "Model",
+          "tr": "Model"
+        },
+        "href": "https://huggingface.co/balselman/flight-delay-forecasting"
+      }
+    ]
+  },
+  "projects_section": {
+    "title": {
+      "en": "Other projects",
+      "tr": "Diğer projeler"
+    }
+  },
+  "projects": [
+    {
+      "id": "bedas-reporting",
+      "title": {
+        "en": "Monthly Reporting Process Improvement",
+        "tr": "Aylık Raporlama Süreci İyileştirmesi"
+      },
+      "role": {
+        "en": "BEDAŞ · Reporting automation",
+        "tr": "BEDAŞ · Raporlama otomasyonu"
+      },
+      "tag": {
+        "en": "Internal project – code not public",
+        "tr": "Kurum içi proje – kod paylaşılmıyor"
+      },
+      "summary": {
+        "en": "Automated pulling raw data from Oracle BI and turning it into reports for internal presentations. Built a user interface to run and download the reports, with logging and error handling.",
+        "tr": "Oracle BI'dan ham veri çekme ve bu veriyi kurum içi sunumlar için rapora dönüştürme işini otomatikleştirdi. Raporları çalıştırmak ve indirmek için, loglama ve hata yönetimi içeren bir kullanıcı arayüzü geliştirdi."
+      },
+      "evidence": [
+        {
+          "en": "Automated data extraction from Oracle BI and report generation, which reduced preparation time.",
+          "tr": "Oracle BI'dan veri çekme ve rapor üretiminin otomasyonu; hazırlık süresi azaldı."
+        },
+        {
+          "en": "Logging and error handling in the automation.",
+          "tr": "Otomasyonda loglama ve hata yönetimi."
+        }
+      ],
+      "skills": [
+        "Python",
+        "pandas",
+        "Selenium",
+        "SQLite",
+        "Oracle BI"
+      ],
+      "links": []
+    },
+    {
+      "id": "solar-pv",
+      "title": {
+        "en": "Solar PV Site Selection and Optimization",
+        "tr": "Güneş Enerjisi (PV) Yer Seçimi ve Optimizasyonu"
+      },
+      "role": {
+        "en": "Graduation project",
+        "tr": "Bitirme projesi"
+      },
+      "summary": {
+        "en": "Compared solar PV investment alternatives across Turkish provinces using CAPEX, OPEX, PVsyst simulations and multi-criteria decision-making (MCDM).",
+        "tr": "Türkiye illerinde güneş enerjisi (PV) yatırım alternatiflerini CAPEX, OPEX, PVsyst simülasyonları ve çok kriterli karar verme (MCDM) ile karşılaştırdı."
+      },
+      "evidence": [
+        {
+          "en": "Decision support based on cost and simulation inputs.",
+          "tr": "Maliyet ve simülasyon girdilerine dayalı karar desteği."
+        }
+      ],
+      "skills": [
+        "MCDM",
+        "PVsyst",
+        {
+          "en": "CAPEX / OPEX analysis",
+          "tr": "CAPEX / OPEX analizi"
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "bluerescue",
+      "title": {
+        "en": "Erasmus+ BlueRescue (AUV)",
+        "tr": "Erasmus+ BlueRescue (AUV)"
+      },
+      "role": {
+        "en": "Auvtech · Team Leader · 2022 – 2024",
+        "tr": "Auvtech · Takım Lideri · 2022 – 2024"
+      },
+      "summary": {
+        "en": "Led a team of 40+ university students on an Erasmus+ project to build an autonomous underwater vehicle (AUV) that detects solid waste. Contributed to system development, project writing and coordination.",
+        "tr": "Katı atık tespiti için otonom sualtı aracı (AUV) geliştiren Erasmus+ projesinde 40'tan fazla üniversite öğrencisinden oluşan ekibe liderlik etti. Sistem geliştirme, proje yazımı ve koordinasyona katkı verdi."
+      },
+      "evidence": [
+        {
+          "en": "Team leadership and coordination in an Erasmus+ project.",
+          "tr": "Erasmus+ projesinde ekip liderliği ve koordinasyon."
+        }
+      ],
+      "skills": [
+        {
+          "en": "Team leadership",
+          "tr": "Ekip liderliği"
+        },
+        {
+          "en": "Project writing",
+          "tr": "Proje yazımı"
+        },
+        {
+          "en": "Coordination",
+          "tr": "Koordinasyon"
+        }
+      ],
+      "links": []
+    }
+  ],
+  "experience_section": {
+    "title": {
+      "en": "Experience",
+      "tr": "Deneyim"
+    }
+  },
+  "experience": [
+    {
+      "id": "bedas-current",
+      "company": "BEDAŞ",
+      "role": {
+        "en": "Data Analyst & Reporting Engineer",
+        "tr": "Data Analyst & Reporting Engineer"
+      },
+      "period": {
+        "en": "Sep 2025 – Present",
+        "tr": "Eyl 2025 – Günümüz"
+      },
+      "bullets": [
+        {
+          "en": "Analyzed operational datasets covering 5.5M+ subscribers and 20+ data fields per subscriber with Python, SQL and Excel to support data-driven decisions.",
+          "tr": "Python, SQL ve Excel ile 5,5 milyondan fazla aboneyi ve abone başına 20'den fazla veri alanını kapsayan operasyonel veri setlerini analiz etti; veriye dayalı karar almayı destekledi."
+        },
+        {
+          "en": "Automated and improved 15+ recurring reports, reducing manual workload and improving reporting efficiency.",
+          "tr": "15'ten fazla periyodik raporu otomatikleştirdi ve iyileştirdi; manuel iş yükünü azalttı, raporlama verimliliğini artırdı."
+        },
+        {
+          "en": "Ran daily ETL and data extraction; handled logging and error management in the report automation software.",
+          "tr": "Günlük ETL ve veri çekme işlerini yürüttü; rapor otomasyon yazılımında loglama ve hata yönetimini üstlendi."
+        },
+        {
+          "en": "Prepared data, engineered features and evaluated forecasts of monthly unauthorized electricity consumption.",
+          "tr": "Aylık kaçak elektrik tüketimi tahminleri için veri hazırladı, öznitelik üretti ve tahminleri değerlendirdi."
+        },
+        {
+          "en": "Delivered analyses and agile reports that helped teams monitor and improve operational processes and decisions.",
+          "tr": "Ekiplerin operasyonel süreçleri ve kararları izleyip iyileştirmesine yardımcı olan analizler ile hızlı ve esnek raporlar sundu."
+        }
+      ]
+    },
+    {
+      "id": "bedas-previous",
+      "company": "BEDAŞ",
+      "role": {
+        "en": "Data Analyst & Process Improvement Engineer",
+        "tr": "Data Analyst & Process Improvement Engineer"
+      },
+      "period": {
+        "en": "Jan 2025 – Sep 2025 · Part-time",
+        "tr": "Oca 2025 – Eyl 2025 · Yarı zamanlı"
+      },
+      "bullets": [
+        {
+          "en": "Prepared, analyzed and reported data with Python, SQL and Excel; helped standardize and automate recurring processes.",
+          "tr": "Python, SQL ve Excel ile veri hazırladı, analiz etti ve raporladı; tekrarlayan süreçlerin standartlaştırılmasına ve otomatikleştirilmesine katkı verdi."
+        }
+      ]
+    },
+    {
+      "id": "ck-enerji",
+      "company": "CK Enerji",
+      "role": {
+        "en": "Business Development & Reporting Intern",
+        "tr": "Business Development & Reporting Intern"
+      },
+      "period": {
+        "en": "Jul 2024 – Aug 2024",
+        "tr": "Tem 2024 – Ağu 2024"
+      },
+      "bullets": [
+        {
+          "en": "Prepared recurring Customer Operations reports using Oracle SQL, Oracle BI, Power BI and Excel.",
+          "tr": "Oracle SQL, Oracle BI, Power BI ve Excel ile periyodik Müşteri Operasyonları raporları hazırladı."
+        },
+        {
+          "en": "Supported business development activities within Customer Operations.",
+          "tr": "Müşteri Operasyonları bünyesindeki iş geliştirme çalışmalarına destek verdi."
+        }
+      ]
+    }
+  ],
+  "skills_section": {
+    "title": {
+      "en": "Skills",
+      "tr": "Beceriler"
+    },
+    "intro": {
+      "en": "Marked tools are used in the projects above and link to them.",
+      "tr": "İşaretli araçlar yukarıdaki projelerde kullanıldı ve ilgili projeye bağlanır."
+    }
+  },
+  "skills": [
+    {
+      "group": {
+        "en": "Machine Learning & Statistics",
+        "tr": "Makine Öğrenmesi ve İstatistik"
+      },
+      "items": [
+        {
+          "name": "LightGBM",
+          "project": "featured"
+        },
+        {
+          "name": {
+            "en": "Forecasting",
+            "tr": "Tahminleme"
+          },
+          "project": "featured"
+        },
+        {
+          "name": {
+            "en": "Time-based validation",
+            "tr": "Zamana dayalı doğrulama"
+          },
+          "project": "featured"
+        },
+        {
+          "name": {
+            "en": "Calibration",
+            "tr": "Kalibrasyon"
+          },
+          "project": "featured"
+        },
+        {
+          "name": {
+            "en": "Conformal prediction",
+            "tr": "Conformal tahmin"
+          },
+          "project": "featured"
+        },
+        {
+          "name": {
+            "en": "Feature engineering",
+            "tr": "Öznitelik mühendisliği"
+          }
+        },
+        {
+          "name": {
+            "en": "Model validation & evaluation",
+            "tr": "Model doğrulama ve değerlendirme"
+          }
+        },
+        {
+          "name": {
+            "en": "Statistics",
+            "tr": "İstatistik"
+          }
+        },
+        {
+          "name": "scikit-learn"
+        },
+        {
+          "name": {
+            "en": "Regression",
+            "tr": "Regresyon"
+          }
+        }
+      ]
+    },
+    {
+      "group": {
+        "en": "Optimization & Operations Research",
+        "tr": "Optimizasyon ve Yöneylem Araştırması"
+      },
+      "items": [
+        {
+          "name": {
+            "en": "Linear / Mixed-Integer Programming",
+            "tr": "Doğrusal / Karma Tamsayılı Programlama"
+          },
+          "project": "featured"
+        },
+        {
+          "name": "Pyomo",
+          "project": "featured"
+        },
+        {
+          "name": "HiGHS",
+          "project": "featured"
+        },
+        {
+          "name": {
+            "en": "Newsvendor model",
+            "tr": "Newsvendor modeli"
+          },
+          "project": "featured"
+        },
+        {
+          "name": "MCDM",
+          "project": "solar-pv"
+        },
+        {
+          "name": {
+            "en": "Mathematical optimization",
+            "tr": "Matematiksel optimizasyon"
+          }
+        },
+        {
+          "name": "PuLP"
+        },
+        {
+          "name": "OR-Tools"
+        },
+        {
+          "name": "Gurobi"
+        }
+      ]
+    },
+    {
+      "group": {
+        "en": "Data Engineering & Analytics",
+        "tr": "Veri Mühendisliği ve Analitik"
+      },
+      "items": [
+        {
+          "name": "Python (pandas)",
+          "project": "bedas-reporting"
+        },
+        {
+          "name": "NumPy, SciPy"
+        },
+        {
+          "name": "SQL (Oracle SQL)"
+        },
+        {
+          "name": "SQLite",
+          "project": "bedas-reporting"
+        },
+        {
+          "name": "Selenium",
+          "project": "bedas-reporting"
+        },
+        {
+          "name": "ETL"
+        },
+        {
+          "name": {
+            "en": "Reporting automation",
+            "tr": "Rapor otomasyonu"
+          },
+          "project": "bedas-reporting"
+        },
+        {
+          "name": {
+            "en": "Exploratory data analysis (EDA)",
+            "tr": "Keşifsel veri analizi (EDA)"
+          }
+        },
+        {
+          "name": {
+            "en": "Data cleaning & preprocessing",
+            "tr": "Veri temizleme ve ön işleme"
+          }
+        },
+        {
+          "name": {
+            "en": "Data visualization",
+            "tr": "Veri görselleştirme"
+          }
+        }
+      ]
+    },
+    {
+      "group": {
+        "en": "BI & Reporting",
+        "tr": "BI ve Raporlama"
+      },
+      "items": [
+        {
+          "name": "Power BI"
+        },
+        {
+          "name": "Oracle BI"
+        },
+        {
+          "name": "Excel"
+        }
+      ]
+    },
+    {
+      "group": {
+        "en": "Software Engineering",
+        "tr": "Yazılım Mühendisliği"
+      },
+      "items": [
+        {
+          "name": "Git & GitHub"
+        },
+        {
+          "name": "GitHub Actions (CI)",
+          "project": "featured"
+        },
+        {
+          "name": "pytest",
+          "project": "featured"
+        },
+        {
+          "name": "FastAPI"
+        }
+      ]
+    },
+    {
+      "group": {
+        "en": "Other",
+        "tr": "Diğer"
+      },
+      "items": [
+        {
+          "name": "PVsyst",
+          "project": "solar-pv"
+        },
+        {
+          "name": "Jira"
+        },
+        {
+          "name": "MS Project"
+        }
+      ],
+      "note": {
+        "en": "Language: English (Advanced)",
+        "tr": "Dil: İngilizce (ileri)"
+      }
+    }
+  ],
+  "education_section": {
+    "title": {
+      "en": "Education",
+      "tr": "Eğitim"
+    }
+  },
+  "education": [
+    {
+      "degree": {
+        "en": "BSc in Industrial Engineering",
+        "tr": "Endüstri Mühendisliği, Lisans"
+      },
+      "school": {
+        "en": "Istanbul Sabahattin Zaim University",
+        "tr": "İstanbul Sabahattin Zaim Üniversitesi"
+      },
+      "period": "2020 – 2025"
+    },
+    {
+      "degree": {
+        "en": "Associate Degree in Control and Automation Technology",
+        "tr": "Kontrol ve Otomasyon Teknolojisi, Ön Lisans"
+      },
+      "school": {
+        "en": "Istanbul University-Cerrahpaşa",
+        "tr": "İstanbul Üniversitesi-Cerrahpaşa"
+      },
+      "period": "2018 – 2020"
+    }
+  ],
+  "contact": {
+    "title": {
+      "en": "Contact",
+      "tr": "İletişim"
+    },
+    "text": {
+      "en": "The quickest way to reach me is LinkedIn. My CV is available as a PDF.",
+      "tr": "Bana en hızlı LinkedIn üzerinden ulaşabilirsiniz. CV'm PDF olarak indirilebilir."
+    },
+    "location": {
+      "en": "Istanbul, Türkiye",
+      "tr": "İstanbul, Türkiye"
+    },
+    "buttons": [
+      {
+        "id": "cv",
+        "label": {
+          "en": "Download CV (PDF)",
+          "tr": "CV indir (PDF)"
+        },
+        "href": {
+          "en": "assets/Selman_Bal_CV_English.pdf",
+          "tr": "assets/Selman_Bal_CV_Turkce.pdf"
+        }
+      },
+      {
+        "id": "linkedin",
+        "label": {
+          "en": "LinkedIn",
+          "tr": "LinkedIn"
+        },
+        "href": "https://www.linkedin.com/in/selman-bal-069598222/"
+      },
+      {
+        "id": "github",
+        "label": {
+          "en": "GitHub",
+          "tr": "GitHub"
+        },
+        "href": "https://github.com/Slmnbal"
+      },
+      {
+        "id": "huggingface",
+        "label": {
+          "en": "Hugging Face",
+          "tr": "Hugging Face"
+        },
+        "href": "https://huggingface.co/balselman"
+      }
+    ]
+  },
+  "footer": {
+    "text": {
+      "en": "© 2026 Selman Bal. Last updated: November 2026.",
+      "tr": "© 2026 Selman Bal. Son güncelleme: Kasım 2026."
+    }
+  }
+}

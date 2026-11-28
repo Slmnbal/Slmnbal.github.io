@@ -639,13 +639,15 @@
           "name": {
             "en": "Feature engineering",
             "tr": "Öznitelik mühendisliği"
-          }
+          },
+          "project": "featured"
         },
         {
           "name": {
             "en": "Model validation & evaluation",
             "tr": "Model doğrulama ve değerlendirme"
-          }
+          },
+          "project": "featured"
         },
         {
           "name": {
@@ -654,7 +656,8 @@
           }
         },
         {
-          "name": "scikit-learn"
+          "name": "scikit-learn",
+          "project": "featured"
         },
         {
           "name": {
@@ -724,7 +727,8 @@
           "project": "bedas-reporting"
         },
         {
-          "name": "NumPy, SciPy"
+          "name": "NumPy, SciPy",
+          "project": "featured"
         },
         {
           "name": "SQL (Oracle SQL)"
@@ -757,13 +761,15 @@
           "name": {
             "en": "Data cleaning & preprocessing",
             "tr": "Veri temizleme ve ön işleme"
-          }
+          },
+          "project": "featured"
         },
         {
           "name": {
             "en": "Data visualization",
             "tr": "Veri görselleştirme"
-          }
+          },
+          "project": "featured"
         }
       ]
     },
@@ -777,7 +783,8 @@
           "name": "Power BI"
         },
         {
-          "name": "Oracle BI"
+          "name": "Oracle BI",
+          "project": "bedas-reporting"
         },
         {
           "name": "Excel"
@@ -791,7 +798,8 @@
       },
       "items": [
         {
-          "name": "Git & GitHub"
+          "name": "Git & GitHub",
+          "project": "featured"
         },
         {
           "name": "GitHub Actions (CI)",

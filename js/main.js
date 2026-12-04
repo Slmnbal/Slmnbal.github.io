@@ -115,13 +115,23 @@
   }
 
   /* ---------- bölümler ---------- */
-  // Bölüm eyebrow'u: "01 · Başlık". Numara bölüm sırasından üretilir (hero numarasız).
-  var NUMBERED = ['featured', 'projects', 'experience', 'skills', 'education', 'contact'];
+  // Bölüm etiketi (eyebrow): "01 · Etiket". Numara, sayfadaki bölüm sırasından üretilir (hero numarasız);
+  // numara aria-hidden. hideAll: etiket başlıkla aynı şeyi söylüyorsa tümü ekran okuyucudan gizlenir.
+  function sectionNumber(id) {
+    var secs = document.querySelectorAll('main > section.section');
+    for (var i = 0; i < secs.length; i++) {
+      if (secs[i].id === id) return (i < 9 ? '0' : '') + (i + 1);
+    }
+    return '';
+  }
   function eyebrow(id, labelText, hideAll) {
-    var n = NUMBERED.indexOf(id) + 1;
-    var num = (n < 10 ? '0' : '') + n + ' · ';
-    if (hideAll) return el('p', { 'class': 'eyebrow', 'aria-hidden': 'true', text: num + labelText });
-    return el('p', { 'class': 'eyebrow' }, [el('span', { 'aria-hidden': 'true', text: num }), labelText]);
+    var num = sectionNumber(id);
+    var kids = [];
+    if (num) kids.push(el('span', { 'class': 'eyebrow-num', 'aria-hidden': 'true', text: num + ' · ' }));
+    kids.push(labelText);
+    var attrs = { 'class': 'eyebrow' };
+    if (hideAll) attrs['aria-hidden'] = 'true';
+    return el('p', attrs, kids);
   }
   function navLabel(id) {
     var n = byId(state.data.nav, id);
@@ -155,7 +165,8 @@
     var sec = document.getElementById('about');
     while (sec.firstChild) sec.removeChild(sec.firstChild);
     sec.appendChild(el('div', { 'class': 'wrap hero-inner' }, [
-      h.eyebrow ? el('p', { 'class': 'eyebrow', text: s(h.eyebrow) }) : null,
+      // Yalnızca sunum: content.json'daki " · " ayırıcısı doğal bağlaca çevrilir.
+      h.eyebrow ? el('p', { 'class': 'eyebrow', text: s(h.eyebrow).split(' · ').join(state.lang === 'tr' ? ' ve ' : ' & ') }) : null,
       heading('h1', 'h-about', h.name),
       el('p', { 'class': 'hero-headline', text: s(h.headline) }),
       el('p', { 'class': 'hero-subline', text: s(h.subline) }),
@@ -369,7 +380,7 @@
     foot.appendChild(el('p', { text: s(d.footer.text) }));
     // Yazı tipi atfı (SIL OFL 1.1); özel ad ve lisans adı olduğundan dile göre çevrilmez.
     foot.appendChild(el('p', { 'class': 'font-credit', lang: 'en' }, [
-      el('a', { href: 'fonts/OFL-Inter.txt', text: 'Inter – SIL OFL 1.1' })
+      el('a', { href: 'fonts/OFL-Roboto.txt', text: 'Roboto – SIL OFL 1.1' })
     ]));
   }
 

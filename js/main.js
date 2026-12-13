@@ -378,10 +378,6 @@
     var foot = document.getElementById('site-footer');
     while (foot.firstChild) foot.removeChild(foot.firstChild);
     foot.appendChild(el('p', { text: s(d.footer.text) }));
-    // Yazı tipi atfı (SIL OFL 1.1); özel ad ve lisans adı olduğundan dile göre çevrilmez.
-    foot.appendChild(el('p', { 'class': 'font-credit', lang: 'en' }, [
-      el('a', { href: 'fonts/OFL-Roboto.txt', text: 'Roboto – SIL OFL 1.1' })
-    ]));
   }
 
   var observer = null;

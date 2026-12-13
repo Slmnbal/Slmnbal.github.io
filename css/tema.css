@@ -1,0 +1,757 @@
+/* Site teması. css/style.css'ten SONRA yüklenir; yalnızca görünümü ezer, içerik ve sınıf adları aynı.
+   Koyu (varsayılan) + açık tema; seçici yapısı style.css ile aynı:
+   koyu = :root ve [data-theme="dark"]; açık = prefers-color-scheme: light (data-theme dark değilse) ve [data-theme="light"].
+   Koyu temada zemin siyah, kartlar koyu lacivert (#0F1A2E), kart içi ikinci katman daha koyu lacivert (#0A1222).
+   Yazı tipi: her cihazda yerel Roboto (fonts/, @font-face style.css'te; değişken ağırlık 100-900).
+   Vurgu: buzlu camgöbeği (koyu #5CC8E0, açık #0B6C86). Dış istek yok.
+
+   Kontrast oranları (WCAG, elle hesaplandı; ~yuvarlak). Kart zemini dikey geçişlidir: üst ~#142038 (en açık), alt #0F1A2E.
+   KOYU
+     ink #F5F5F7      / #000 19,2 · / kart üstü #142038 14,8 · / kart #0F1A2E 15,9 · / ikinci katman #0A1222 17,1 · / kart üzerine gelince #14233D 14,3
+     muted #A1A1A6    / #000 8,2  · / kart üstü 6,3 · / kart 6,8 · / ikinci katman #0A1222 7,3 · / kart üzerine gelince 6,1 · / üst çubuk (≈#08101C) 7,4
+     muted-page #86868B / #000 5,8 · / hero ışıması en yoğun noktada (≈#0B1631) 4,9 (yalnız hero başlığı; büyük metin, ölçüt 3)
+     accent #5CC8E0   / #000 10,8 · / kart üstü 8,4 · / kart 8,9 · / ikinci katman 9,6 · / kart üzerine gelince 8,1
+     outline düğme üzerine gelince (accent %10 tonlu kart zemini ≈#172B40) accent metin ~7,4
+     düğme yazısı #001018 / #5CC8E0 9,9 · üzerine gelince #7DD6EA 11,7
+     seçim #001018 / #5CC8E0 9,9
+     basılı düğme #000 / #F5F5F7 19,2
+     lang/tema kenarı #86868B / üst çubuk 5,3 (denetim kenarı >= 3:1) · odak #5CC8E0 / #000 10,8 · / kart 8,9
+     çip metni #A1A1A6 / #0A1222 7,3 · kanıtlı çip #F5F5F7 / #0A1222 17,1 · üzerine gelince (accent %20 karışım ≈#1A3648) 11,6
+     hero ışıması en yoğun noktada muted-page ~4,7 (yalnız büyük metin; ölçüt 3)
+   AÇIK
+     ink #1D1D1F      / #FFF 16,8 · / #F5F5F7 15,4 · / #E8E8ED 13,6
+     muted #6E6E73    / #FFF 5,1  · / #F5F5F7 4,6
+     accent #0B6C86   / #FFF 6,0  · / #F5F5F7 5,5 · / #EBEBEF 5,0
+     düğme yazısı #FFF / #0B6C86 6,0 · üzerine gelince #095A70 7,8
+     outline düğme üzerine gelince (accent %10 ≈#DEE7EC) accent metin ~4,8
+     chip-ink #424245 / #E8E8ED 8,1 · kanıtlı çip üzerine gelince (accent %20) ink ~10
+     basılı düğme #FFF / #1D1D1F 16,8
+     kenar #6E6E73 / #FFF 5,1 · odak #0B6C86 / #FFF 6,0
+   Üst çubuk artık düz --bg (buğu yok): nav metni muted/bg koyu 8,2 · açık 5,1; aktif/hover ink 19,2 · 16,8.
+   Basılı dil düğmesi: koyu #001018/#5CC8E0 9,9 · açık #FFF/#0B6C86 6,0. Rakam tablosu: ink / #0F1A2E 15,9; muted / #0F1A2E 6,8
+   (açık: ink / #F5F5F7 15,4; muted / #F5F5F7 4,6); hover'da accent %8 tonlu zemin üstünde etiket accent ~7,5 (açık ~4,8). */
+
+/* ---------- Ortak belirteçler (iki tema) ---------- */
+:root {
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);   /* yumuşak, sakin eğri */
+  --t: 0.25s;
+  --sec-pad: clamp(4.5rem, 11vw, 8rem);
+}
+
+/* ---------- Belirteçler: koyu (varsayılan) ---------- */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #0f1a2e;        /* koyu lacivert kart */
+  --surface-2: #0a1222;      /* ikinci katman: sınırlar kutusu (karttan koyu, içeri gömülü) */
+  --surface-hover: #14233d;
+  --inset: #0a1222;          /* kart içindeki kutular */
+  --chip-bg: #0a1222;
+  --chip-ink: #a1a1a6;
+  --chip-ring: rgba(255, 255, 255, 0.07);
+  --sheen: rgba(110, 175, 245, 0.045);        /* kart üstünde çok hafif açık lacivert ton (camgöbeğine hafif kaymış) */
+  --rim-a: rgba(255, 255, 255, 0.16);         /* 1px gradyan çerçeve: üst */
+  --rim-b: rgba(255, 255, 255, 0.02);         /* alt */
+  --hl: rgba(255, 255, 255, 0.06);            /* üst ışık kenarı */
+  --rule: rgba(255, 255, 255, 0.18);          /* bölüm ayırıcı ortası */
+  --hero-glow: radial-gradient(closest-side, rgba(25, 76, 140, 0.35), rgba(15, 36, 70, 0.16) 55%, transparent);
+  --tgrid: rgba(110, 175, 245, 0.07);         /* çizim kâğıdı ızgarası: ince çizgi */
+  --tgrid-major: rgba(110, 175, 245, 0.12);   /* her 5 karede bir ana çizgi */
+  --ek-dot: #5cc8e0;                          /* kalite rozeti noktası (siyah üstünde 10,8:1) */
+  --ink: #f5f5f7;
+  --muted: #a1a1a6;
+  --muted-page: #86868b;
+  --line: rgba(255, 255, 255, 0.1);
+  --edge: #86868b;
+  --accent: #5cc8e0;         /* buzlu camgöbeği */
+  --amber: #f5f5f7;          /* style.css'teki adı korunur; amber değil, basılı hâl zemini */
+  --on-amber: #000000;
+  --btn-bg: #5cc8e0;
+  --btn-bg-hover: #7dd6ea;
+  --btn-ink: #001018;
+  --focus: #5cc8e0;
+  --header-solid: #0a1222;
+  --header-glass: rgba(10, 18, 34, 0.8);
+  --sans: "Roboto", "Helvetica Neue", Arial, sans-serif;
+  --radius: 24px;
+  --header-h: 3.5625rem;   /* 56px çubuk + 1px çizgi */
+}
+
+/* ---------- Belirteçler: açık (koyu camgöbeği vurgu; diğer belirteçler nötr) ---------- */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #f5f5f7;
+    --surface-2: #ebebef;
+    --surface-hover: #ededf0;
+    --inset: #ffffff;
+    --chip-bg: #e8e8ed;
+    --chip-ink: #424245;
+    --chip-ring: transparent;
+    --sheen: transparent;
+    --rim-a: transparent;
+    --rim-b: transparent;
+    --hl: transparent;
+    --rule: rgba(0, 0, 0, 0.16);
+    --hero-glow: none;
+    --tgrid: transparent;
+    --tgrid-major: transparent;
+    --ek-dot: #0b6c86;
+    --ink: #1d1d1f;
+    --muted: #6e6e73;
+    --muted-page: #6e6e73;
+    --line: rgba(0, 0, 0, 0.1);
+    --edge: #6e6e73;
+    --accent: #0b6c86;
+    --amber: #1d1d1f;
+    --on-amber: #ffffff;
+    --btn-bg: #0b6c86;
+    --btn-bg-hover: #095a70;
+    --btn-ink: #ffffff;
+    --focus: #0b6c86;
+    --header-solid: #fbfbfd;
+    --header-glass: rgba(255, 255, 255, 0.8);
+  }
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f5f5f7;
+  --surface-2: #ebebef;
+  --surface-hover: #ededf0;
+  --inset: #ffffff;
+  --chip-bg: #e8e8ed;
+  --chip-ink: #424245;
+  --chip-ring: transparent;
+  --sheen: transparent;
+  --rim-a: transparent;
+  --rim-b: transparent;
+  --hl: transparent;
+  --rule: rgba(0, 0, 0, 0.16);
+  --hero-glow: none;
+  --tgrid: transparent;
+  --tgrid-major: transparent;
+  --ek-dot: #0b6c86;
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --muted-page: #6e6e73;
+  --line: rgba(0, 0, 0, 0.1);
+  --edge: #6e6e73;
+  --accent: #0b6c86;
+  --amber: #1d1d1f;
+  --on-amber: #ffffff;
+  --btn-bg: #0b6c86;
+  --btn-bg-hover: #095a70;
+  --btn-ink: #ffffff;
+  --focus: #0b6c86;
+  --header-solid: #fbfbfd;
+  --header-glass: rgba(255, 255, 255, 0.8);
+}
+
+/* ---------- Temel ---------- */
+html { scroll-padding-top: var(--header-h); }   /* başlık üst çubuğun altında kalmaz */
+body {
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.47;
+  letter-spacing: -0.01em;
+}
+::selection { background: #5cc8e0; color: #001018; }
+a { text-underline-offset: 0.2em; }
+:focus-visible { outline-color: var(--focus); }
+
+/* Tema değişimi yumuşak: yalnızca renk özellikleri; sayfa yüklenirken tema zaten
+   theme-init.js ile ilk boyamadan önce ayarlandığı için geçiş tetiklenmez. */
+:where(*) {
+  transition-property: color, background-color, border-color, box-shadow;
+  transition-duration: var(--t);
+  transition-timing-function: var(--ease);
+}
+
+/* ---------- Üst çubuk: düz zemin (--bg), altında 1px camgöbeği çizgi; buğu yok. Yükseklik 56px + 1px çizgi ---------- */
+.site-header {
+  background: var(--bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.header-inner { height: 3.5rem; padding-block: 0; }
+.brand { min-width: 0; }
+.brand-mark {
+  width: auto; height: auto;
+  border: 0;
+  border-radius: 0;
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 0.9375rem;      /* dar ekranda 15px */
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+@media (min-width: 640px) { .brand-mark { font-size: 1rem; } }
+.site-nav a {
+  min-height: 3.5rem;        /* çizgi çubuğun alt kenarına oturur */
+  font-size: 0.9063rem;      /* ~14.5px */
+  font-weight: 400;
+  letter-spacing: 0;
+  padding: 0 0.7rem;
+  border-radius: 0;
+  color: var(--muted);
+  transition: color var(--t) var(--ease), box-shadow var(--t) var(--ease);
+}
+.site-nav a:hover { color: var(--ink); background: transparent; }
+.site-nav a[aria-current="true"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }
+@media (min-width: 960px) { .site-nav a { font-size: 0.9375rem; padding: 0 0.75rem; } }
+
+.lang-switch { border: 1px solid var(--edge); }
+.lang-btn { font-size: 0.8125rem; font-weight: 500; color: var(--ink); transition: background-color var(--t) var(--ease), color var(--t) var(--ease); }
+.lang-btn + .lang-btn { border-left: 1px solid var(--edge); }
+.lang-btn:hover { background: color-mix(in srgb, var(--ink) 10%, transparent); }
+.lang-btn[aria-pressed="true"] { background: var(--btn-bg); color: var(--btn-ink); }
+.lang-btn[aria-pressed="true"]:focus-visible { outline-color: var(--btn-ink); }
+/* Dar ekranda (320px) dil + tema düğmeleri sığsın: menü yatay kaydırmada kalır */
+@media (max-width: 639px) {
+  .header-inner { padding-inline: 0.5rem; gap: 0.25rem; }
+  .brand { padding-inline: 0.25rem; }
+  .lang-btn { min-width: 36px; padding: 0 0.25rem; }
+  .theme-btn { width: 40px; height: 40px; }
+  .controls { gap: 0.25rem; }
+  .site-nav { padding-inline: 0 1.25rem; }
+}
+.theme-btn { border: 1px solid var(--edge); transition: background-color var(--t) var(--ease), color var(--t) var(--ease), border-color var(--t) var(--ease); }
+.theme-btn[aria-pressed="true"] { background: var(--amber); color: var(--on-amber); border-color: var(--amber); }
+
+/* ---------- Bölümler: ferah; aralarında ortalı, kenarlara sönen ince çizgi ---------- */
+.section {
+  position: relative;
+  padding-block: var(--sec-pad);
+  /* üst boşluğun yarısından fazlası çubuğun altında kalsın: başlık çubuğa yapışmadan, rahat görünür */
+  scroll-margin-top: calc(var(--sec-pad) * -0.55);
+}
+.hero { scroll-margin-top: 0; }
+.section--band { border-block: 0; }
+main > section + section::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  width: min(44rem, 80%);
+  height: 1px;
+  margin-inline: auto;
+  background: linear-gradient(90deg, transparent, var(--rule), transparent);
+  pointer-events: none;
+}
+
+/* Eyebrow: solunda küçük camgöbeği nokta (süs; eyebrow zaten ekran okuyucudan gizli) */
+.section .eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 0.375rem; height: 0.375rem;
+  margin-right: 0.6rem;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: 0.12em;
+}
+.eyebrow {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+  letter-spacing: 0;
+}
+.section h2 {
+  font-size: clamp(1.875rem, 5.5vw, 3.5rem);
+  overflow-wrap: anywhere;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  margin-bottom: 2.5rem;
+}
+.featured-head h2 { margin-bottom: 1rem; }
+.section h3 { font-weight: 600; letter-spacing: -0.01em; }
+.prose { max-width: 62ch; }
+
+/* ---------- Düğmeler ve bağlantılar ---------- */
+.btn {
+  min-height: 44px;
+  padding: 0.5rem 1.5rem;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  border-width: 1px;
+  border-radius: 980px;
+  transition: background-color var(--t) var(--ease), border-color var(--t) var(--ease), color var(--t) var(--ease);
+}
+.btn--primary { background: var(--btn-bg); color: var(--btn-ink); }
+.btn--primary:hover { background: var(--btn-bg-hover); filter: none; }
+.btn--outline { background: transparent; color: var(--accent); border-color: var(--accent); }
+.btn--outline:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); border-color: var(--accent); }
+
+/* Metin bağlantısı: alt çizgi yok, sonunda "›"; üzerine gelince/odakta alt çizgi. Renk (accent) + "›" bağlantı olduğunu söyler.
+   "›" için ikinci content bildirimi (/ "") ekran okuyucuya boş alternatif verir; desteklemeyen tarayıcı ilkini kullanır. */
+.link-quiet,
+.card a:not(.btn) {
+  color: var(--accent);
+  font-weight: 400;
+  font-size: 1.0625rem;
+  text-decoration: none;
+  transition: color var(--t) var(--ease);
+}
+.link-quiet:hover, .link-quiet:focus-visible,
+.card a:not(.btn):hover, .card a:not(.btn):focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.link-quiet::after,
+.card a:not(.btn)::after {
+  content: "\203A";
+  content: "\203A" / "";
+  display: inline-block;
+  margin-left: 0.3em;
+  font-size: 1.15em;
+  line-height: 1;
+  transition: translate var(--t) var(--ease);
+}
+.link-quiet:hover::after, .link-quiet:focus-visible::after,
+.card a:not(.btn):hover::after, .card a:not(.btn):focus-visible::after { translate: 3px 0; }
+
+/* ---------- Giriş: ortalı, çok hafif lacivert ışıma ---------- */
+.hero { padding-block: clamp(4rem, 12vw, 8rem) clamp(3rem, 8vw, 5rem); }
+/* ::before = hafif teknik ızgara (44px kare, her 5 karede ana çizgi; kenarlara ve aşağıya doğru söner),
+   ::after = lacivert ışıma. Açık temada ızgara şeffaf. Metin (hero-inner z-index 1) ikisinin üstünde.
+   Isıma siyaha kaybolur, en yoğun noktada bile metin >= 4,9:1; ızgara çizgisi %7-12 alfa, metni etkilemez. */
+.hero::before {
+  inset: 0;
+  background-image:
+    linear-gradient(var(--tgrid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--tgrid-major) 1px, transparent 1px),
+    linear-gradient(var(--tgrid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--tgrid) 1px, transparent 1px);
+  background-size: 220px 220px, 220px 220px, 44px 44px, 44px 44px;
+  background-position: left top;
+  -webkit-mask-image: radial-gradient(ellipse 70% 85% at 20% 15%, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 85% at 20% 15%, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 100%);
+}
+/* Işıma sol üstte, ismin arkasında */
+.hero::after {
+  inset: auto;
+  top: -6rem; left: -12rem;
+  width: min(56rem, 150vw);
+  height: min(34rem, 110vw);
+  background: var(--hero-glow);
+}
+/* Sola yaslı; masaüstünde iki sütun: solda metin, sağda rakam tablosu. DOM sırası değişmez (yerleşim yalnız CSS). */
+.hero-inner { text-align: left; }
+.hero .eyebrow { font-size: 1.0625rem; margin-bottom: 1rem; }
+.hero h1 {
+  font-size: clamp(2.5rem, 6.5vw, 4.5rem);
+  overflow-wrap: anywhere;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.25rem;
+}
+.hero-headline {
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--muted-page);
+  max-width: 34ch;
+  margin-inline: 0;
+  margin-bottom: 1.5rem;
+}
+/* Dar ekranda ve sol sütunda ekler.js parçaları bölünmez sarar; satır "·" ile başlamaz (nokta önceki parçanın sonunda). */
+.hero-subline { color: var(--ink); font-weight: 500; max-width: 40rem; margin-inline: 0; margin-bottom: 1rem; }
+.hero-subline .ek-nb { white-space: nowrap; }
+.hero-summary { color: var(--muted); max-width: 40em; margin-inline: 0; margin-bottom: 2.25rem; }
+.hero .btn-row { justify-content: flex-start; }
+
+/* Rakam tablosu: dikey 3 satır, ince yatay çizgiler, lacivert zemin + ince çerçeve, 12px yarıçap */
+.kpis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  max-width: none;
+  margin: clamp(2.5rem, 7vw, 3.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+@media (min-width: 760px) { .kpis { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+.kpis li { min-width: 0; }
+.kpis li + li { border-top: 1px solid var(--line); }
+@media (min-width: 960px) {
+  .hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem);
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  .hero-inner > * { grid-column: 1; }
+  .hero-inner > .kpis { grid-column: 2; grid-row: 1 / span 7; align-self: center; margin-top: 0; }
+}
+.kpi {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  column-gap: 1rem;
+  row-gap: 0.125rem;
+  align-items: center;
+  height: auto;
+  text-align: left;
+  padding: 1.1rem 1.25rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  transition: color var(--t) var(--ease), background-color var(--t) var(--ease);
+}
+.kpi:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.kpi:focus-visible { outline-offset: -3px; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.kpi:hover .kpi-label, .kpi:focus-visible .kpi-label { color: var(--accent); }
+.kpi-value {
+  grid-column: 1; grid-row: 1 / span 2;
+  font-size: clamp(1.875rem, 4vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.kpi-label { grid-column: 2; grid-row: 1; font-weight: 500; font-size: 0.9375rem; color: var(--muted); }
+.kpi-detail { grid-column: 2; grid-row: 2; color: var(--muted); font-size: 0.875rem; }
+
+/* ---------- Kartlar ve bento: koyu lacivert, ince işçilik ---------- */
+.bx, .card {
+  position: relative;
+  background-color: var(--surface);
+  background-image: linear-gradient(180deg, var(--sheen), transparent 60%);   /* üst biraz açık lacivert, alt koyu */
+  box-shadow: inset 0 1px 0 var(--hl);                                         /* üst ışık kenarı */
+  border: 0;
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  transition: background-color var(--t) var(--ease), border-color var(--t) var(--ease), box-shadow var(--t) var(--ease), transform var(--t) var(--ease);
+}
+/* Yukarıdan aşağı sönen 1px gradyan çerçeve (maske ile yalnız kenar halkası) */
+.bx::before, .card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--rim-a), var(--rim-b) 55%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.card { padding: 1.75rem; gap: 0.875rem; scroll-margin-top: 1rem; }
+.card:hover, .card:focus-within {
+  border-color: transparent;
+  background-color: var(--surface-hover);
+  transform: translateY(-2px);
+}
+.bento { gap: 1rem; }
+.cards { gap: 1.25rem; }
+
+.bx h3 { color: var(--ink); font-size: 1.3125rem; line-height: 1.25; margin-bottom: 0.75rem; }
+.card h3 { color: var(--ink); font-size: 1.4375rem; line-height: 1.2; }
+.card-role { color: var(--muted); }
+.card h4 { font-weight: 600; }
+
+.bx--figure { padding: 1rem; }
+.bx--figure img { border-radius: 16px; background: #fff; }
+.bx--figure figcaption { color: var(--muted); }
+
+.points li::before {
+  width: 0.375rem; height: 0.375rem;
+  left: 0.3rem; top: 0.7em;
+  background: var(--muted);
+  border-radius: 50%;
+  transform: none;
+}
+.bx--limits { border-left: 0; background-color: var(--surface-2); background-image: none; }
+.disclaimer { color: var(--muted); }
+
+.card-tag {
+  border: 0;
+  background: var(--chip-bg);
+  color: var(--chip-ink);
+  box-shadow: inset 0 0 0 1px var(--chip-ring);
+  padding: 0.2rem 0.8rem;
+  font-size: 0.8125rem;
+}
+.tags li {
+  border: 0;
+  background: var(--chip-bg);
+  color: var(--chip-ink);
+  box-shadow: inset 0 0 0 1px var(--chip-ring);
+  font-size: 0.8125rem;
+  padding: 0.2rem 0.75rem;
+  border-radius: 10px;   /* beceri etiketleriyle aynı aile */
+}
+.card ul.bullets li::marker, .job ul li::marker { color: var(--muted); }
+
+/* ---------- Büyük rakam şeridi: "Results" kutusu kartsız istatistik şeridi ---------- */
+.stats { gap: 0; grid-template-columns: minmax(0, 1fr); container-type: inline-size; }
+.stat {
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 1.75rem 0.75rem;
+  text-align: center;
+}
+.stat + .stat { border-top: 1px solid var(--line); }
+/* Rakamlar tek satır. Boyut, .stats kutusunun genişliğine (cqi) bağlı; cqi yoksa vw yedeği.
+   Tek sütunda (<860px) büyük; 4 sütunda "26% → 15%" (~5,7em) sütuna sığacak kadar küçük. */
+.stat-value {
+  font-size: clamp(2rem, 9vw, 3.5rem);
+  font-size: clamp(2rem, 9cqi, 3.5rem);
+  white-space: nowrap;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.stat-label { font-weight: 600; margin-top: 0.6rem; overflow-wrap: anywhere; }
+.stat-text { color: var(--muted); font-size: 0.875rem; overflow-wrap: anywhere; }
+@media (min-width: 860px) {
+  .stats { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .stat-value {
+    font-size: clamp(1.5rem, 2.6vw, 3rem);
+    font-size: clamp(1.5rem, 3.2cqi, 3rem);
+  }
+  .stat { padding: 1.5rem 1.25rem; }
+  .stat + .stat { border-top: 0; border-left: 1px solid var(--line); }
+}
+.bx--wide:has(.stats) {
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  padding: clamp(1rem, 3vw, 2rem) 0;
+}
+.bx--wide:has(.stats)::before { display: none; }
+.bx--wide:has(.stats) h3 {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+/* ---------- Deneyim ---------- */
+.job { border-top: 1px solid var(--line); padding-block: 1.75rem; }
+.job:first-child { border-top: 0; padding-top: 0; }
+/* Zaman çizgisi (yalnız masaüstü, iki sütun): tarih ile içerik arasında 1px dikey çizgi, her işin başlık hizasında 10px işaret.
+   Çizgi/işaret sütun boşluğunun ortasında (11rem + gap/2). Mobilde (tek sütun) çizgi yok; üst ayırıcı çizgiler kalır. */
+@media (min-width: 760px) {
+  .timeline { --tl-x: calc(11rem + 0.75rem); --tl-line: color-mix(in srgb, var(--accent) 35%, var(--bg)); }
+  .job { position: relative; border-top: 0; --mk-top: calc(1.75rem + 0.9rem - 5px); }
+  .job:first-child { --mk-top: calc(0.9rem - 5px); }
+  .job::before {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0;
+    left: var(--tl-x);
+    width: 1px;
+    background: var(--tl-line);
+    pointer-events: none;
+  }
+  .job:last-child::before { background: linear-gradient(180deg, var(--tl-line) 60%, transparent); }
+  .job::after {
+    content: "";
+    position: absolute;
+    top: var(--mk-top);
+    left: var(--tl-x);
+    width: 10px; height: 10px;
+    box-sizing: border-box;
+    translate: -50% 0;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: var(--bg);
+    pointer-events: none;
+  }
+  .job:first-child::after { background: var(--accent); }
+}
+.job-period { color: var(--muted); }
+.job-head h3 { font-size: 1.375rem; }
+.job-company { font-weight: 500; color: var(--ink); }
+
+/* ---------- Beceriler ---------- */
+.legend { color: var(--muted); }
+.dot { background: var(--accent); }
+.skill-group h3 { font-size: 1.1875rem; }
+.chip {
+  border: 0;
+  border-radius: 10px;   /* iki satıra inen etiket de düzgün dikdörtgen kalır */
+  padding: 0.3rem 0.8rem;
+  line-height: 1.35;
+  background: var(--chip-bg);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--chip-ring);
+  font-size: 0.9375rem;
+}
+.chip--proof { border: 0; font-weight: 500; transition: background-color var(--t) var(--ease), color var(--t) var(--ease); }
+.chip--proof:hover { background: color-mix(in srgb, var(--accent) 20%, var(--chip-bg)); border-color: transparent; }
+.group-note { color: var(--muted); }
+
+/* ---------- Eğitim, iletişim, alt bilgi ---------- */
+.edu .period { color: var(--muted); }
+.contact-text { font-size: 1.1875rem; }
+.contact-location { color: var(--muted); }
+
+/* Kapanış paneli: #contact içeriği ortalı, kartlarla aynı dilde (lacivert zemin, ince üst ışık kenarı, 24px yarıçap).
+   Açık temada --surface = #f5f5f7, ışık/ışıma belirteçleri şeffaf. Panel arkasında çok hafif lacivert ışıma (bölüm içinde, taşmaz). */
+#contact::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--hero-glow);
+  opacity: 0.55;
+  pointer-events: none;
+}
+#contact .wrap {
+  position: relative;
+  z-index: 1;
+  width: min(calc(100% - 2rem), 56rem);
+  max-width: none;
+  padding: clamp(2.5rem, 7vw, 5rem) clamp(1.25rem, 6vw, 4rem);
+  text-align: center;
+  background-color: var(--surface);
+  background-image: linear-gradient(180deg, var(--sheen), transparent 60%);
+  box-shadow: inset 0 1px 0 var(--hl);
+  border-radius: var(--radius);
+}
+#contact .wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--rim-a), var(--rim-b) 55%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+#contact h2 { font-size: clamp(2rem, 7vw, 3.75rem); margin-bottom: 1.25rem; }
+#contact .contact-text { max-width: 36em; margin-inline: auto; margin-bottom: 0.75rem; }
+#contact .contact-location { margin-bottom: 2rem; }
+#contact .btn-row { justify-content: center; }
+.site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.site-footer { padding-block: 2rem; }   /* tek satır kaldı: üst ve alt boşluk eşit */
+.site-footer a { color: var(--muted); }
+.site-footer a:hover { color: var(--ink); }
+
+/* ---------- Taşma güvenliği: uzun kelime/URL hiçbir kutuyu taşırmaz (EN ve daha uzun TR) ---------- */
+.bento > *, .cards > *, .stats > *, .kpis > *, .skill-groups > *, .chips > *, .tags > *, .btn-row > *, .job > * { min-width: 0; }
+.bx, .card, .kpi, .chip, .tags li, .card-tag, .job, .skill-group, .meta-line, .prose, .hero-headline,
+.hero-subline, .hero-summary, .contact-text, .disclaimer, .group-note, figcaption {
+  overflow-wrap: anywhere;
+}
+.bx h3, .card h3, .job-head h3, .skill-group h3 { overflow-wrap: anywhere; }
+.btn { max-width: 100%; text-align: center; overflow-wrap: anywhere; }
+.bento, .cards { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) { .bento { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+img { max-width: 100%; }
+
+/* ---------- Eklenti (ekler.js): kalite rozetleri ve iş akışı şeridi ---------- */
+.apple-ekler {   /* sınıf adı ekler.js'te; değişmez */ margin-bottom: 1.75rem; min-width: 0; }
+.ek-badges {
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+  margin: 0 0 1.25rem; padding: 0; list-style: none;
+}
+.ek-badges li {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  min-width: 0; max-width: 100%;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--chip-ink);
+  font-size: 0.8125rem; line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.ek-badges li:first-child::before {
+  content: ""; flex: none;
+  width: 0.4375rem; height: 0.4375rem;
+  border-radius: 50%;
+  background: var(--ek-dot);
+}
+.ek-pipeline {
+  display: grid; gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0; padding: 0; list-style: none;
+  max-width: 30rem;
+}
+.ek-step {
+  position: relative;
+  min-width: 0;
+  padding: 0.75rem 0.875rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;   /* rakam şeridi ile aynı kademe (12px) */
+  overflow-wrap: anywhere;
+}
+.ek-step-name { display: block; color: var(--ink); font-weight: 600; font-size: 0.9375rem; line-height: 1.3; }
+.ek-step-sub { display: block; margin-top: 0.25rem; color: var(--muted); font-size: 0.8125rem; line-height: 1.4; }
+/* Oklar: yalnızca CSS çizimi (metin değil), ekran okuyucu görmez. Mobilde aşağı, masaüstünde sağa. */
+.ek-step:not(:last-child)::before,
+.ek-step:not(:last-child)::after { content: ""; position: absolute; pointer-events: none; }
+.ek-step:not(:last-child)::before {
+  top: 100%; left: 50%;
+  width: 1.5px; height: 1.5rem;
+  background: var(--accent); opacity: 0.6;
+}
+.ek-step:not(:last-child)::after {
+  top: calc(100% + 1.5rem); left: 50%;
+  width: 0.5rem; height: 0.5rem;
+  border-right: 1.5px solid var(--accent);
+  border-bottom: 1.5px solid var(--accent);
+  transform: translate(-50%, -120%) rotate(45deg);
+}
+@media (min-width: 900px) {
+  .ek-pipeline { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: none; }
+  .ek-step:not(:last-child)::before {
+    top: 50%; left: 100%;
+    width: 1.5rem; height: 1.5px;
+  }
+  .ek-step:not(:last-child)::after {
+    top: 50%; left: calc(100% + 1.5rem);
+    border-bottom: 0;
+    border-top: 1.5px solid var(--accent);
+    transform: translate(-120%, -50%) rotate(45deg);
+  }
+}
+
+/* ---------- Hareket: kaydırınca yumuşak belirme (yalnızca opacity + translate) ----------
+   Destek ya da tercih yoksa bu blok hiç uygulanmaz ve içerik hemen görünür kalır.
+   translate ayrı özellik olduğu için kart üzerine gelmedeki transform yükselmesiyle çakışmaz. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes rise {
+      from { opacity: 0; translate: 0 1.25rem; }
+      to { opacity: 1; translate: 0 0; }
+    }
+    /* Uzun kapsayıcılar yerine çocukları belirir (uzun liste geç belirmesin); iç içe animasyon yok. */
+    .section > .wrap > :is(.eyebrow, h2, .featured-head, .prose, .skills-intro, .edu, .contact-text, .contact-location, .btn-row, .disclaimer),
+    .bento > .bx,
+    .cards > .card,
+    .timeline > .job,
+    .skill-groups > .skill-group,
+    .kpis .kpi {
+      animation: rise cubic-bezier(0.25, 0.1, 0.25, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}

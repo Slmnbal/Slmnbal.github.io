@@ -179,10 +179,23 @@
 
   function renderFeatured() {
     var f = state.data.featured;
-    var img = el('img', {
-      src: s(f.image.src), alt: s(f.image.alt),
-      width: f.image.width, height: f.image.height, loading: 'lazy', decoding: 'async'
-    });
+    // Görsel: telefonda (dar ekranda) varsa dikey sürüm gösterilir (<picture>).
+    function figure(im) {
+      var kids = [];
+      if (im.mobile) {
+        kids.push(el('source', {
+          media: '(max-width: 640px)', srcset: s(im.mobile.src),
+          width: im.mobile.width, height: im.mobile.height
+        }));
+      }
+      kids.push(el('img', {
+        src: s(im.src), alt: s(im.alt),
+        width: im.width, height: im.height, loading: 'lazy', decoding: 'async'
+      }));
+      return el('figure', { 'class': 'bx bx--wide bx--figure' }, [
+        el('picture', null, kids), el('figcaption', { text: s(im.caption) })
+      ]);
+    }
 
     var stats = [], points = [];
     f.results.forEach(function (r) {
@@ -211,10 +224,11 @@
         el('p', { 'class': 'prose', text: s(f.summary) })
       ]),
       el('div', { 'class': 'bento' }, [
-        el('figure', { 'class': 'bx bx--wide bx--figure' }, [img, el('figcaption', { text: s(f.image.caption) })]),
+        figure(f.image),
         el('div', { 'class': 'bx bx--half' }, [el('h3', { text: ui('problem') }), el('p', { text: s(f.problem) })]),
         el('div', { 'class': 'bx bx--half' }, [el('h3', { text: ui('approach') }), el('p', { text: s(f.approach) })]),
         el('div', { 'class': 'bx bx--wide' }, [el('h3', { text: ui('results') }), el('ul', { 'class': 'stats' }, stats)]),
+        f.eval_image ? figure(f.eval_image) : null,
         el('div', { 'class': 'bx bx--half' }, [el('ul', { 'class': 'points' }, points)]),
         el('div', { 'class': 'bx bx--half bx--limits' }, [el('p', null, limKids)]),
         el('div', { 'class': 'bx bx--wide' }, [

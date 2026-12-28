@@ -336,14 +336,22 @@
         "tr": "assets/featured-irops-tr.png"
       },
       "width": 1600,
-      "height": 760,
+      "height": 900,
+      "mobile": {
+        "src": {
+          "en": "assets/featured-irops-mobil-en.png",
+          "tr": "assets/featured-irops-mobil-tr.png"
+        },
+        "width": 720,
+        "height": 1556
+      },
       "alt": {
-        "en": "Diagram: operator instruction, coordinator LLM calling deterministic tools (scenario, delay forecast, MILP solver, plan validator, rule retrieval), explain, critic, code guardrail, human decision; memory, tracing and evaluation notes.",
-        "tr": "Diyagram: operatör talimatı, deterministik araçları (senaryo, gecikme tahmini, MILP çözücü, plan doğrulayıcı, kural araması) çağıran koordinatör LLM, açıklama, eleştirmen, kod tabanlı güvenlik filtresi, insan kararı; hafıza, izleme ve değerlendirme notları."
+        "en": "Agent flow in three lanes (human, LLM, code): the operator's instruction goes to a code preparation step, the LLM coordinator calls deterministic tools (scenario, delay forecast, MILP solver, plan validator, rule retrieval), the LLM explains and a critic reviews once, a code guardrail checks numbers and citations, and a human approves, asks for an alternative or rejects; the decision and trace are recorded.",
+        "tr": "Üç şeritte ajan akışı (insan, LLM, kod): operatörün talimatı kodla hazırlanır, LLM koordinatör deterministik araçları (senaryo, gecikme tahmini, MILP çözücü, plan doğrulayıcı, kural araması) çağırır, LLM açıklar ve eleştirmen bir kez gözden geçirir, kod tabanlı güvenlik filtresi sayıları ve atıfları denetler, insan onaylar, alternatif ister ya da reddeder; karar ve iz kaydedilir."
       },
       "caption": {
-        "en": "Agent flow: the LLM coordinates and explains; deterministic tools and code do the calculations and checks.",
-        "tr": "Ajan akışı: LLM koordine eder ve açıklar; hesaplamaları ve denetimleri deterministik araçlar ve kod yapar."
+        "en": "Agent flow: the LLM only coordinates and explains (middle lane); calculations and checks are done by code, and the decision is made by a human.",
+        "tr": "Ajan akışı: LLM yalnızca koordine eder ve açıklar (ortadaki şerit); hesaplamaları ve denetimleri kod yapar, kararı insan verir."
       }
     },
     "disclaimer": {
@@ -367,7 +375,31 @@
         },
         "href": "https://github.com/Slmnbal/irops-copilot#evaluation"
       }
-    ]
+    ],
+    "eval_image": {
+      "src": {
+        "en": "assets/eval-irops-en.png",
+        "tr": "assets/eval-irops-tr.png"
+      },
+      "width": 1600,
+      "height": 860,
+      "mobile": {
+        "src": {
+          "en": "assets/eval-irops-mobil-en.png",
+          "tr": "assets/eval-irops-mobil-tr.png"
+        },
+        "width": 720,
+        "height": 1610
+      },
+      "alt": {
+        "en": "Evaluation flow: a development loop (development sets, agent runs, code scorers, error analysis, prompt changes), then a lock of thresholds and test-set hashes, then a one-shot blind test run and a report with Wilson confidence intervals.",
+        "tr": "Değerlendirme akışı: geliştirme döngüsü (geliştirme setleri, ajan koşuları, kodla puanlama, hata analizi, istem değişikliği), ardından eşiklerin ve test seti özetlerinin kilitlenmesi, sonra tek seferlik kör test koşusu ve Wilson güven aralıklı rapor."
+      },
+      "caption": {
+        "en": "Evaluation: tuning happens on development sets only; blind test sets are locked and run once.",
+        "tr": "Değerlendirme: ayar yalnızca geliştirme setlerinde yapılır; kör test setleri kilitlenir ve bir kez koşulur."
+      }
+    }
   },
   "projects_section": {
     "title": {

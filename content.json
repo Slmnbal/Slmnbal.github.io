@@ -180,12 +180,12 @@
       "tr": "Operasyonel veriyi tahmine ve karara dönüştüren veri analisti ve veri bilimci."
     },
     "subline": {
-      "en": "Data Analyst @ BEDAŞ · SQL · Python · Machine Learning · Forecasting · Power BI",
-      "tr": "BEDAŞ'ta Data Analyst · SQL · Python · Makine Öğrenmesi · Tahmin · Power BI"
+      "en": "Data Analyst @ BEDAŞ · SQL · Python · Machine Learning · Forecasting · LLM Agents · Power BI",
+      "tr": "BEDAŞ'ta Data Analyst · SQL · Python · Makine Öğrenmesi · Tahmin · LLM Ajanları · Power BI"
     },
     "summary": {
-      "en": "Industrial engineer working with operational data on 5.5M+ subscribers: SQL, Python, ETL, report automation and BI. I build forecasting and machine learning models with time-based validation and calibration, and use optimization to support decisions.",
-      "tr": "Endüstri mühendisiyim; 5,5 milyondan fazla abonenin operasyonel verisiyle SQL, Python, ETL, rapor otomasyonu ve BI ile çalışıyorum. Tahmin ve makine öğrenmesi modellerini zamana dayalı doğrulama ve kalibrasyonla geliştiriyor, karar desteği için optimizasyondan yararlanıyorum."
+      "en": "Industrial engineer working with operational data on 5.5M+ subscribers: SQL, Python, ETL, report automation and BI. I build forecasting and machine learning models with time-based validation and calibration, and use optimization to support decisions. I also build LLM agents that use deterministic tools and are evaluated with measurements.",
+      "tr": "Endüstri mühendisiyim; 5,5 milyondan fazla abonenin operasyonel verisiyle SQL, Python, ETL, rapor otomasyonu ve BI ile çalışıyorum. Tahmin ve makine öğrenmesi modellerini zamana dayalı doğrulama ve kalibrasyonla geliştiriyor, karar desteği için optimizasyondan yararlanıyorum. Ayrıca deterministik araçlar kullanan ve ölçümle değerlendirilen LLM ajanları geliştiriyorum."
     },
     "buttons": [
       {

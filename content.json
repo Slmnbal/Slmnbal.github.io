@@ -332,15 +332,15 @@
     },
     "image": {
       "src": {
-        "en": "assets/featured-irops-en.png",
-        "tr": "assets/featured-irops-tr.png"
+        "en": "assets/featured-irops-v2-en.png",
+        "tr": "assets/featured-irops-v2-tr.png"
       },
       "width": 1600,
       "height": 900,
       "mobile": {
         "src": {
-          "en": "assets/featured-irops-mobil-en.png",
-          "tr": "assets/featured-irops-mobil-tr.png"
+          "en": "assets/featured-irops-v2-mobil-en.png",
+          "tr": "assets/featured-irops-v2-mobil-tr.png"
         },
         "width": 720,
         "height": 1556
@@ -378,15 +378,15 @@
     ],
     "eval_image": {
       "src": {
-        "en": "assets/eval-irops-en.png",
-        "tr": "assets/eval-irops-tr.png"
+        "en": "assets/eval-irops-v2-en.png",
+        "tr": "assets/eval-irops-v2-tr.png"
       },
       "width": 1600,
       "height": 860,
       "mobile": {
         "src": {
-          "en": "assets/eval-irops-mobil-en.png",
-          "tr": "assets/eval-irops-mobil-tr.png"
+          "en": "assets/eval-irops-v2-mobil-en.png",
+          "tr": "assets/eval-irops-v2-mobil-tr.png"
         },
         "width": 720,
         "height": 1610

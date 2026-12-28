@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": {
-      "en": "Selman Bal – Data Scientist & AI Engineer",
-      "tr": "Selman Bal – Veri Bilimci ve Yapay Zekâ Mühendisi"
+      "en": "Selman Bal – Data Analyst & Data Scientist",
+      "tr": "Selman Bal – Veri Analisti ve Veri Bilimci"
     },
     "description": {
       "en": "Portfolio of Selman Bal: data analysis, forecasting and optimization on operational data, and an LLM agent project (IROPS recovery copilot) with tool calling, guardrails and evaluation.",
@@ -133,8 +133,8 @@
   "hero": {
     "name": "Selman Bal",
     "eyebrow": {
-      "en": "Data Scientist · AI Engineer",
-      "tr": "Veri Bilimci · Yapay Zekâ Mühendisi"
+      "en": "Data Analyst · Data Scientist",
+      "tr": "Veri Analisti · Veri Bilimci"
     },
     "kpis": [
       {
@@ -231,24 +231,24 @@
       "tr": "Öne çıkan proje"
     },
     "title": {
-      "en": "IROPS Recovery Copilot: LLM Agent with Deterministic Tools",
-      "tr": "IROPS Kurtarma Copilotu: Deterministik Araçlarla LLM Ajanı"
+      "en": "IROPS Recovery Copilot: An LLM Agent with Deterministic Tools",
+      "tr": "IROPS Kurtarma Asistanı: Deterministik Araçlar Kullanan Bir LLM Ajanı"
     },
     "meta_line": {
-      "en": "Personal project · in progress · Public data: US DOT BTS · local LLM (Qwen2.5-7B)",
-      "tr": "Kişisel proje · devam ediyor · Kamu verisi: US DOT BTS · yerel LLM (Qwen2.5-7B)"
+      "en": "Personal project · In progress · Public data: US DOT BTS · Local LLM: Qwen2.5-7B",
+      "tr": "Kişisel proje · Devam ediyor · Kamu verisi: US DOT BTS · Yerel LLM: Qwen2.5-7B"
     },
     "summary": {
-      "en": "An airline disruption (IROPS) copilot. An LLM agent reads the operator's instruction, calls tools (delay forecast, MILP recovery solver, plan validator, rule retrieval) and explains the plan in English or Turkish. All arithmetic and decisions come from deterministic models and code; the final decision is human.",
-      "tr": "Havayolu aksaklık (IROPS) copilotu. LLM ajanı operatörün talimatını okur, araç çağırır (gecikme tahmini, MILP kurtarma çözücü, plan doğrulayıcı, kural araması) ve planı Türkçe ya da İngilizce açıklar. Bütün hesap ve kararlar deterministik modellerden ve koddan gelir; son karar insanındır."
+      "en": "A copilot for airline operations controllers during disruptions (IROPS). An LLM agent reads the controller's instruction, calls tools (a delay forecast, a MILP recovery solver, a plan validator and rule retrieval) and explains the proposed plan in English or Turkish. The LLM does no arithmetic and makes no decisions: numbers come from deterministic models and code, and a human approves the final plan.",
+      "tr": "Aksaklık (IROPS) anlarında havayolu operasyon kontrolörlerine yardımcı olan bir asistan. LLM ajanı kontrolörün talimatını okur; gecikme tahmini, MILP kurtarma çözücüsü, plan doğrulayıcı ve kural araması gibi araçları çağırır ve önerdiği planı Türkçe ya da İngilizce açıklar. LLM hesap yapmaz ve karar vermez: sayılar deterministik modellerden ve koddan gelir, son planı bir insan onaylar."
     },
     "problem": {
-      "en": "Can a small local LLM help an operations controller recover a disrupted schedule without inventing numbers or rules, and how do you prove it?",
-      "tr": "Küçük, yerel bir LLM, aksayan bir tarifeyi kurtarırken operasyon kontrolörüne sayı ya da kural uydurmadan yardım edebilir mi; bunu nasıl kanıtlarsın?"
+      "en": "Can a small, locally run LLM help a controller recover a disrupted schedule without inventing numbers or rules? And how can this be proven with measurements rather than demos?",
+      "tr": "Yerelde çalışan küçük bir LLM, aksayan bir uçuş planını kurtarırken kontrolöre sayı ya da kural uydurmadan yardım edebilir mi? Bu, gösterimle değil ölçümle nasıl kanıtlanır?"
     },
     "approach": {
-      "en": "Single agent with a code-controlled LangGraph flow: tool-calling coordinator, explanation, a one-pass critic, a code guardrail (numbers must trace to tool outputs, citations verified verbatim, Unicode/hidden-link checks) and human approval. Structured conversation and long-term memory, OpenTelemetry tracing to MLflow, FastAPI service. Evaluation planned before measuring: dev-only tuning, hash-locked blind sets, author-blind prompt-injection set, Wilson CIs, no LLM judge for correctness.",
-      "tr": "Kodla yönetilen LangGraph akışıyla tek ajan: araç çağıran koordinatör, açıklama, tek turluk eleştirmen, kod tabanlı güvenlik filtresi (sayılar araç çıktısına dayanmalı, atıflar birebir doğrulanır, Unicode/gizli bağlantı denetimi) ve insan onayı. Yapılandırılmış konuşma içi ve uzun süreli hafıza, OpenTelemetry ile MLflow'a izleme, FastAPI servisi. Değerlendirme ölçümden önce planlandı: ayar yalnız geliştirme kümesinde, özetle kilitli kör setler, yazarı kör istem enjeksiyonu seti, Wilson güven aralıkları, doğruluk için LLM hakemi yok."
+      "en": "A single agent in a LangGraph flow controlled by code: a tool-calling coordinator, an explanation step, a one-pass critic, a code guardrail and human approval. The guardrail checks that every number in the text appears in a tool output, that every quotation matches the cited rule word for word, and that the text contains no hidden characters or links. The agent also has structured short- and long-term memory, OpenTelemetry tracing into MLflow, and a FastAPI service. The evaluation plan was written before any measurement: prompts are tuned on the development set only, blind test sets are locked with a hash, a separate reviewer wrote the prompt-injection test cases, every rate is reported with a confidence interval, and correctness is scored by code, not by an LLM judge.",
+      "tr": "Akışı kodla yönetilen tek bir LangGraph ajanı: araç çağıran koordinatör, açıklama adımı, tek turluk eleştirmen, kod tabanlı güvenlik filtresi ve insan onayı. Güvenlik filtresi; metindeki her sayının bir araç çıktısında bulunduğunu, her alıntının atıf yapılan kuralla kelimesi kelimesine örtüştüğünü ve metinde gizli karakter ya da bağlantı olmadığını denetler. Ajanda ayrıca yapılandırılmış kısa ve uzun süreli hafıza, MLflow'a OpenTelemetry ile izleme ve bir FastAPI servisi bulunur. Değerlendirme planı ölçümden önce yazıldı: istemler yalnızca geliştirme kümesinde ayarlanır, kör test setleri özet değeriyle (hash) kilitlenir, istem enjeksiyonu test vakalarını ayrı bir gözden geçiren yazdı, her oran güven aralığıyla raporlanır ve doğruluğu bir LLM hakemi değil kod puanlar."
     },
     "results": [
       {
@@ -258,12 +258,12 @@
           "tr": "30"
         },
         "label": {
-          "en": "real-model agent runs (smoke test)",
-          "tr": "gerçek modelle ajan koşusu (duman testi)"
+          "en": "agent runs with the real model",
+          "tr": "gerçek modelle ajan koşusu"
         },
         "text": {
-          "en": "Local Qwen2.5-7B with real tools on 10 development scenarios × 3 instructions; 30/30 completed. A preliminary check, not the planned evaluation.",
-          "tr": "Yerel Qwen2.5-7B ve gerçek araçlarla 10 geliştirme senaryosu × 3 talimat; 30/30 tamamlandı. Ön kontrol; planlanan değerlendirmenin yerine geçmez."
+          "en": "First smoke test: the local Qwen2.5-7B model with the real tools, on 10 development scenarios × 3 operator instructions. All 30 runs completed. This is an early check, not the planned evaluation.",
+          "tr": "İlk duman testi: yerel Qwen2.5-7B modeli ve gerçek araçlarla 10 geliştirme senaryosu × 3 operatör talimatı. 30 koşunun hepsi tamamlandı. Bu erken bir kontroldür; planlanan değerlendirmenin yerine geçmez."
         }
       },
       {
@@ -273,12 +273,12 @@
           "tr": "0/10"
         },
         "label": {
-          "en": "Turkish cancellation-limit instructions acted on",
-          "tr": "Türkçe iptal sınırı talimatı uygulandı"
+          "en": "runs that applied a Turkish cancellation limit",
+          "tr": "Türkçe iptal sınırının uygulandığı koşu"
         },
         "text": {
-          "en": "Found by the smoke test: the agent ignored a Turkish 'at most one cancellation' instruction in all 10 runs, while an English swap/cost instruction was applied in 10 of 10.",
-          "tr": "Duman testinin bulgusu: ajan Türkçe 'en fazla bir iptal' talimatını 10 koşunun hepsinde yok saydı; İngilizce takas/maliyet talimatını ise 10 koşunun 10'unda uyguladı."
+          "en": "The smoke test found a real gap: given the Turkish instruction 'at most one cancellation', the agent never called the solver (0 of 10 runs). Given an English instruction about tail swaps and cost, it re-solved the plan correctly in 10 of 10 runs.",
+          "tr": "Duman testi gerçek bir eksik buldu: 'En fazla bir sefer iptal edebiliriz' talimatı verildiğinde ajan çözücüyü hiç çağırmadı (10 koşuda 0). Kuyruk değişimi ve maliyetle ilgili İngilizce talimatta ise planı 10 koşunun 10'unda doğru biçimde yeniden çözdü."
         }
       },
       {
@@ -288,12 +288,12 @@
           "tr": "0,80"
         },
         "label": {
-          "en": "Recall@5, rule retrieval (RAG)",
-          "tr": "Recall@5, kural araması (RAG)"
+          "en": "Recall@5 in rule retrieval (RAG)",
+          "tr": "kural aramasında Recall@5 (RAG)"
         },
         "text": {
-          "en": "One-shot blind test on FAA 14 CFR Part 117 and related rules (n = 40): Recall@5 0.800, MRR@5 0.651, nDCG@5 0.661.",
-          "tr": "FAA 14 CFR Part 117 ve ilgili kurallarda tek seferlik kör test (n = 40): Recall@5 0,800, MRR@5 0,651, nDCG@5 0,661."
+          "en": "In a one-shot blind test on FAA flight-duty rules (14 CFR Part 117 and related parts; 40 questions), the correct rule section was among the top five results for 80% of the questions (Recall@5 = 0.80; MRR@5 = 0.65; nDCG@5 = 0.66).",
+          "tr": "FAA uçuş görev kurallarında (14 CFR Part 117 ve ilgili bölümler; 40 soru) yapılan tek seferlik kör testte doğru kural bölümü, soruların %80'inde ilk beş sonuç arasındaydı (Recall@5 = 0,80; MRR@5 = 0,65; nDCG@5 = 0,66)."
         }
       },
       {
@@ -307,28 +307,28 @@
           "tr": "otomatik test"
         },
         "text": {
-          "en": "4,891 tests in CI; critical protections are mutation-tested (removing a guard must break a test).",
-          "tr": "CI'da 4.891 test; kritik korumalar mutasyonla sınandı (bir koruma kaldırılınca test kırılmalı)."
+          "en": "4,893 tests run in CI. Critical safeguards are mutation-tested: each safeguard is removed on purpose, and at least one test must fail.",
+          "tr": "CI'da 4.893 test çalışıyor. Kritik korumalar mutasyon testiyle sınandı: her koruma bilerek kaldırılır ve en az bir testin kırılması beklenir."
         }
       },
       {
         "id": "guardrail",
         "text": {
-          "en": "In the smoke test the guardrail replaced 8 of 30 explanations with a safe, code-written template; it also showed its limit: it checks that a number exists in a tool output, not what the number means.",
-          "tr": "Duman testinde güvenlik filtresi 30 açıklamanın 8'ini güvenli, kodla yazılmış şablonla değiştirdi; sınırını da gösterdi: sayının araç çıktısında var olduğunu denetliyor, anlamını değil."
+          "en": "In the smoke test, the guardrail rejected 8 of 30 explanations twice; in those runs the user received a safe explanation written from a code template instead. The test also showed the guardrail's limit: it checks that a number appears in a tool output, not whether the number is used with the right meaning.",
+          "tr": "Duman testinde güvenlik filtresi 30 açıklamanın 8'ini iki kez reddetti; bu koşularda kullanıcıya kod şablonuyla yazılmış güvenli bir açıklama gösterildi. Test, filtrenin sınırını da ortaya koydu: Filtre bir sayının araç çıktısında bulunup bulunmadığını denetler; sayının doğru anlamda kullanılıp kullanılmadığını denetlemez."
         }
       },
       {
         "id": "stack",
         "text": {
-          "en": "LangGraph · Ollama · Pyomo/HiGHS · ONNX retrieval · OpenTelemetry · MLflow · FastAPI · Docker · GitHub Actions.",
-          "tr": "LangGraph · Ollama · Pyomo/HiGHS · ONNX tabanlı arama · OpenTelemetry · MLflow · FastAPI · Docker · GitHub Actions."
+          "en": "Built with LangGraph, Ollama, Pyomo and HiGHS, ONNX-based retrieval, OpenTelemetry, MLflow, FastAPI, Docker and GitHub Actions.",
+          "tr": "Kullanılan araçlar: LangGraph, Ollama, Pyomo ve HiGHS, ONNX tabanlı arama, OpenTelemetry, MLflow, FastAPI, Docker ve GitHub Actions."
         }
       }
     ],
     "limitations": {
-      "en": "Limitations: work in progress. No blind-test results for the agent yet; the smoke test is small. Scenarios, passengers and crew are synthetic.",
-      "tr": "Sınırlılıklar: proje devam ediyor. Ajan için henüz kör test sonucu yok; duman testi küçük. Senaryolar, yolcular ve ekipler sentetik."
+      "en": "Limitations: The project is still in progress. The agent has no blind-test results yet, and the smoke test is small. Scenarios, passengers and crews are synthetic.",
+      "tr": "Sınırlılıklar: Proje hâlâ devam ediyor. Ajanın henüz kör test sonucu yok ve duman testi küçük ölçekli. Senaryolar, yolcular ve ekipler sentetiktir."
     },
     "image": {
       "src": {
@@ -342,8 +342,8 @@
         "tr": "Diyagram: operatör talimatı, deterministik araçları (senaryo, gecikme tahmini, MILP çözücü, plan doğrulayıcı, kural araması) çağıran koordinatör LLM, açıklama, eleştirmen, kod tabanlı güvenlik filtresi, insan kararı; hafıza, izleme ve değerlendirme notları."
       },
       "caption": {
-        "en": "Agent flow: the LLM coordinates and explains; tools and code compute and check.",
-        "tr": "Ajan akışı: LLM koordine eder ve açıklar; araçlar ve kod hesaplar ve denetler."
+        "en": "Agent flow: the LLM coordinates and explains; deterministic tools and code do the calculations and checks.",
+        "tr": "Ajan akışı: LLM koordine eder ve açıklar; hesaplamaları ve denetimleri deterministik araçlar ve kod yapar."
       }
     },
     "disclaimer": {
@@ -657,55 +657,116 @@
   "skills": [
     {
       "group": {
+        "en": "AI Engineering & LLMs",
+        "tr": "Yapay Zekâ Mühendisliği ve LLM'ler"
+      },
+      "items": [
+        {
+          "name": {
+            "en": "LLM agents & tool calling",
+            "tr": "LLM ajanları ve araç çağırma"
+          },
+          "project": "featured"
+        },
+        {
+          "name": "LangGraph",
+          "project": "featured"
+        },
+        {
+          "name": {
+            "en": "Retrieval-augmented generation (RAG)",
+            "tr": "Erişimle zenginleştirilmiş üretim (RAG)"
+          },
+          "project": "featured"
+        },
+        {
+          "name": {
+            "en": "LLM evaluation",
+            "tr": "LLM değerlendirmesi"
+          },
+          "project": "featured"
+        },
+        {
+          "name": {
+            "en": "Guardrails & faithfulness checks",
+            "tr": "Güvenlik filtreleri ve sadakat denetimi"
+          },
+          "project": "featured"
+        },
+        {
+          "name": {
+            "en": "Prompt-injection testing",
+            "tr": "İstem enjeksiyonu testleri"
+          },
+          "project": "featured"
+        },
+        {
+          "name": {
+            "en": "Agent memory",
+            "tr": "Ajan hafızası"
+          },
+          "project": "featured"
+        },
+        {
+          "name": {
+            "en": "Local LLMs (Ollama, Qwen2.5)",
+            "tr": "Yerel LLM'ler (Ollama, Qwen2.5)"
+          },
+          "project": "featured"
+        }
+      ]
+    },
+    {
+      "group": {
         "en": "Machine Learning & Statistics",
         "tr": "Makine Öğrenmesi ve İstatistik"
       },
       "items": [
         {
           "name": "LightGBM",
-          "project": "featured"
+          "project": "flight-delay"
         },
         {
           "name": {
             "en": "Forecasting",
             "tr": "Tahminleme"
           },
-          "project": "featured"
+          "project": "flight-delay"
         },
         {
           "name": {
             "en": "Time-based validation",
             "tr": "Zamana dayalı doğrulama"
           },
-          "project": "featured"
+          "project": "flight-delay"
         },
         {
           "name": {
             "en": "Calibration",
             "tr": "Kalibrasyon"
           },
-          "project": "featured"
+          "project": "flight-delay"
         },
         {
           "name": {
             "en": "Conformal prediction",
             "tr": "Conformal tahmin"
           },
-          "project": "featured"
+          "project": "flight-delay"
         },
         {
           "name": {
             "en": "Feature engineering",
             "tr": "Öznitelik mühendisliği"
           },
-          "project": "featured"
+          "project": "flight-delay"
         },
         {
           "name": {
             "en": "Model validation & evaluation",
             "tr": "Model doğrulama ve değerlendirme"
           },
-          "project": "featured"
+          "project": "flight-delay"
         },
         {
           "name": {
@@ -715,7 +776,7 @@
         },
         {
           "name": "scikit-learn",
-          "project": "featured"
+          "project": "flight-delay"
         },
         {
           "name": {
@@ -751,7 +812,7 @@
             "en": "Newsvendor model",
             "tr": "Newsvendor modeli"
           },
-          "project": "featured"
+          "project": "flight-delay"
         },
         {
           "name": "MCDM",
@@ -776,6 +837,30 @@
     },
     {
       "group": {
+        "en": "MLOps & Deployment",
+        "tr": "MLOps ve Dağıtım"
+      },
+      "items": [
+        {
+          "name": "MLflow",
+          "project": "featured"
+        },
+        {
+          "name": "OpenTelemetry",
+          "project": "featured"
+        },
+        {
+          "name": "Docker",
+          "project": "featured"
+        },
+        {
+          "name": "FastAPI",
+          "project": "featured"
+        }
+      ]
+    },
+    {
+      "group": {
         "en": "Data Engineering & Analytics",
         "tr": "Veri Mühendisliği ve Analitik"
       },
@@ -786,7 +871,7 @@
         },
         {
           "name": "NumPy, SciPy",
-          "project": "featured"
+          "project": "flight-delay"
         },
         {
           "name": "SQL (Oracle SQL)"
@@ -820,14 +905,14 @@
             "en": "Data cleaning & preprocessing",
             "tr": "Veri temizleme ve ön işleme"
           },
-          "project": "featured"
+          "project": "flight-delay"
         },
         {
           "name": {
             "en": "Data visualization",
             "tr": "Veri görselleştirme"
           },
-          "project": "featured"
+          "project": "flight-delay"
         }
       ]
     },
@@ -866,9 +951,6 @@
         {
           "name": "pytest",
           "project": "featured"
-        },
-        {
-          "name": "FastAPI"
         }
       ]
     },

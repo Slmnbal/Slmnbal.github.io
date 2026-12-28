@@ -657,15 +657,19 @@
   "skills": [
     {
       "group": {
-        "en": "AI Engineering & LLMs",
-        "tr": "Yapay Zekâ Mühendisliği ve LLM'ler"
+        "en": "AI Engineering",
+        "tr": "Yapay Zekâ Mühendisliği"
       },
       "items": [
         {
           "name": {
-            "en": "LLM agents & tool calling",
-            "tr": "LLM ajanları ve araç çağırma"
+            "en": "LLM systems",
+            "tr": "LLM sistemleri"
           },
+          "project": "featured"
+        },
+        {
+          "name": "Agentic AI",
           "project": "featured"
         },
         {
@@ -673,9 +677,33 @@
           "project": "featured"
         },
         {
+          "name": "RAG",
+          "project": "featured"
+        },
+        {
+          "name": "Semantic search",
+          "project": "featured"
+        },
+        {
+          "name": "Embeddings",
+          "project": "featured"
+        },
+        {
+          "name": "Agent memory",
+          "project": "featured"
+        },
+        {
+          "name": "Guardrails",
+          "project": "featured"
+        },
+        {
+          "name": "Reflection loops",
+          "project": "featured"
+        },
+        {
           "name": {
-            "en": "Retrieval-augmented generation (RAG)",
-            "tr": "Erişimle zenginleştirilmiş üretim (RAG)"
+            "en": "Output validation",
+            "tr": "Çıktı doğrulama"
           },
           "project": "featured"
         },
@@ -687,31 +715,11 @@
           "project": "featured"
         },
         {
-          "name": {
-            "en": "Guardrails & faithfulness checks",
-            "tr": "Güvenlik filtreleri ve sadakat denetimi"
-          },
+          "name": "Prompt injection testing",
           "project": "featured"
         },
         {
-          "name": {
-            "en": "Prompt-injection testing",
-            "tr": "İstem enjeksiyonu testleri"
-          },
-          "project": "featured"
-        },
-        {
-          "name": {
-            "en": "Agent memory",
-            "tr": "Ajan hafızası"
-          },
-          "project": "featured"
-        },
-        {
-          "name": {
-            "en": "Local LLMs (Ollama, Qwen2.5)",
-            "tr": "Yerel LLM'ler (Ollama, Qwen2.5)"
-          },
+          "name": "Ollama",
           "project": "featured"
         }
       ]
@@ -723,34 +731,35 @@
       },
       "items": [
         {
+          "name": "scikit-learn",
+          "project": "flight-delay"
+        },
+        {
           "name": "LightGBM",
           "project": "flight-delay"
         },
         {
+          "name": "XGBoost",
+          "project": "featured"
+        },
+        {
           "name": {
-            "en": "Forecasting",
-            "tr": "Tahminleme"
+            "en": "Classification",
+            "tr": "Sınıflandırma"
           },
           "project": "flight-delay"
         },
         {
           "name": {
-            "en": "Time-based validation",
-            "tr": "Zamana dayalı doğrulama"
+            "en": "Regression",
+            "tr": "Regresyon"
           },
-          "project": "flight-delay"
+          "project": "featured"
         },
         {
           "name": {
-            "en": "Calibration",
-            "tr": "Kalibrasyon"
-          },
-          "project": "flight-delay"
-        },
-        {
-          "name": {
-            "en": "Conformal prediction",
-            "tr": "Conformal tahmin"
+            "en": "Predictive modeling",
+            "tr": "Tahmine dayalı modelleme"
           },
           "project": "flight-delay"
         },
@@ -763,26 +772,56 @@
         },
         {
           "name": {
-            "en": "Model validation & evaluation",
-            "tr": "Model doğrulama ve değerlendirme"
+            "en": "Hyperparameter tuning",
+            "tr": "Hiperparametre ayarı"
           },
+          "project": "flight-delay"
+        },
+        {
+          "name": {
+            "en": "Backtest (rolling-origin)",
+            "tr": "Backtest (rolling-origin)"
+          },
+          "project": "flight-delay"
+        },
+        {
+          "name": {
+            "en": "Calibration",
+            "tr": "Kalibrasyon"
+          },
+          "project": "flight-delay"
+        },
+        {
+          "name": {
+            "en": "Conformal intervals",
+            "tr": "Conformal aralık"
+          },
+          "project": "flight-delay"
+        },
+        {
+          "name": {
+            "en": "LightGBM quantile loss",
+            "tr": "LightGBM quantile kaybı"
+          },
+          "project": "featured"
+        },
+        {
+          "name": "ROC-AUC, Precision, Recall, F1",
           "project": "flight-delay"
         },
         {
           "name": {
             "en": "Statistics",
             "tr": "İstatistik"
-          }
-        },
-        {
-          "name": "scikit-learn",
-          "project": "flight-delay"
+          },
+          "project": "featured"
         },
         {
           "name": {
-            "en": "Regression",
-            "tr": "Regresyon"
-          }
+            "en": "Drift detection",
+            "tr": "Drift tespiti"
+          },
+          "project": "featured"
         }
       ]
     },
@@ -793,10 +832,7 @@
       },
       "items": [
         {
-          "name": {
-            "en": "Linear / Mixed-Integer Programming",
-            "tr": "Doğrusal / Karma Tamsayılı Programlama"
-          },
+          "name": "LP / MILP",
           "project": "featured"
         },
         {
@@ -809,6 +845,34 @@
         },
         {
           "name": {
+            "en": "Forecast → optimization pipeline",
+            "tr": "Tahmin → optimizasyon hattı"
+          },
+          "project": "featured"
+        },
+        {
+          "name": {
+            "en": "Simulation (Monte Carlo)",
+            "tr": "Simülasyon (Monte Carlo)"
+          },
+          "project": "featured"
+        },
+        {
+          "name": {
+            "en": "Disruption management (IROPS)",
+            "tr": "Aksaklık yönetimi (IROPS)"
+          },
+          "project": "featured"
+        },
+        {
+          "name": {
+            "en": "Aircraft & flight rescheduling",
+            "tr": "Uçak ve uçuş yeniden çizelgeleme"
+          },
+          "project": "featured"
+        },
+        {
+          "name": {
             "en": "Newsvendor model",
             "tr": "Newsvendor modeli"
           },
@@ -817,12 +881,6 @@
         {
           "name": "MCDM",
           "project": "solar-pv"
-        },
-        {
-          "name": {
-            "en": "Mathematical optimization",
-            "tr": "Matematiksel optimizasyon"
-          }
         },
         {
           "name": "PuLP"
@@ -846,27 +904,38 @@
           "project": "featured"
         },
         {
-          "name": "OpenTelemetry",
-          "project": "featured"
-        },
-        {
           "name": "Docker",
           "project": "featured"
         },
         {
           "name": "FastAPI",
           "project": "featured"
+        },
+        {
+          "name": "GitHub Actions",
+          "project": "featured"
+        },
+        {
+          "name": "OpenTelemetry",
+          "project": "featured"
         }
       ]
     },
     {
       "group": {
-        "en": "Data Engineering & Analytics",
-        "tr": "Veri Mühendisliği ve Analitik"
+        "en": "Data & Analytics",
+        "tr": "Veri ve Analitik"
       },
       "items": [
         {
-          "name": "Python (pandas)",
+          "name": "Python",
+          "project": "featured"
+        },
+        {
+          "name": "SQL (Oracle SQL)"
+        },
+        {
+          "name": "pandas",
           "project": "bedas-reporting"
         },
         {
@@ -874,18 +943,33 @@
           "project": "flight-delay"
         },
         {
-          "name": "SQL (Oracle SQL)"
+          "name": "DuckDB",
+          "project": "featured"
         },
         {
           "name": "SQLite",
           "project": "bedas-reporting"
         },
         {
-          "name": "Selenium",
-          "project": "bedas-reporting"
+          "name": "Pydantic",
+          "project": "featured"
         },
         {
           "name": "ETL"
+        },
+        {
+          "name": {
+            "en": "Data preprocessing",
+            "tr": "Veri ön işleme"
+          },
+          "project": "flight-delay"
+        },
+        {
+          "name": "EDA"
+        },
+        {
+          "name": "Selenium",
+          "project": "bedas-reporting"
         },
         {
           "name": {
@@ -893,19 +977,6 @@
             "tr": "Rapor otomasyonu"
           },
           "project": "bedas-reporting"
-        },
-        {
-          "name": {
-            "en": "Exploratory data analysis (EDA)",
-            "tr": "Keşifsel veri analizi (EDA)"
-          }
-        },
-        {
-          "name": {
-            "en": "Data cleaning & preprocessing",
-            "tr": "Veri temizleme ve ön işleme"
-          },
-          "project": "flight-delay"
         },
         {
           "name": {
@@ -941,15 +1012,25 @@
       },
       "items": [
         {
-          "name": "Git & GitHub",
-          "project": "featured"
-        },
-        {
-          "name": "GitHub Actions (CI)",
+          "name": {
+            "en": "Git / version control",
+            "tr": "Git / sürüm kontrolü"
+          },
           "project": "featured"
         },
         {
           "name": "pytest",
+          "project": "featured"
+        },
+        {
+          "name": {
+            "en": "Mutation testing",
+            "tr": "Mutasyon testi"
+          },
+          "project": "featured"
+        },
+        {
+          "name": "mypy, ruff",
           "project": "featured"
         }
       ]

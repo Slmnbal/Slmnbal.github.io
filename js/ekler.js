@@ -11,26 +11,26 @@
   var T = {
     en: {
       badgesLabel: 'Project quality',
-      pipelineLabel: 'Project pipeline',
-      badges: ['700+ automated tests', 'GitHub Actions CI', 'Model card'],
+      pipelineLabel: 'Agent pipeline',
+      badges: ['4,800+ automated tests', 'GitHub Actions CI', 'Mutation-tested guards'],
       steps: [
-        ['Data', '13.7M flights · 30 US airports'],
-        ['Model', 'LightGBM · time-based validation'],
-        ['Calibration', 'Calibrated probabilities · conformal intervals'],
-        ['Optimization', 'Newsvendor · LP/MILP (Pyomo, HiGHS)'],
-        ['Decision', 'Schedule buffer']
+        ['Instruction', 'Operator · EN / TR'],
+        ['Agent', 'LangGraph · Qwen2.5-7B tool calling'],
+        ['Tools', 'Forecast · MILP solver · validator · RAG'],
+        ['Checks', 'Critic · code guardrail'],
+        ['Decision', 'Human approval']
       ]
     },
     tr: {
       badgesLabel: 'Proje kalitesi',
-      pipelineLabel: 'Proje iş akışı',
-      badges: ['700+ otomatik test', 'GitHub Actions CI', 'Model kartı'],
+      pipelineLabel: 'Ajan iş akışı',
+      badges: ['4.800+ otomatik test', 'GitHub Actions CI', 'Mutasyonla sınanmış korumalar'],
       steps: [
-        ['Veri', '13,7 milyon uçuş · 30 ABD havalimanı'],
-        ['Model', 'LightGBM · zamana dayalı doğrulama'],
-        ['Kalibrasyon', 'Kalibre edilmiş olasılıklar · conformal aralıklar'],
-        ['Optimizasyon', 'Newsvendor · LP/MILP (Pyomo, HiGHS)'],
-        ['Karar', 'Tarife tamponu']
+        ['Talimat', 'Operatör · EN / TR'],
+        ['Ajan', 'LangGraph · Qwen2.5-7B araç çağırma'],
+        ['Araçlar', 'Tahmin · MILP çözücü · doğrulayıcı · RAG'],
+        ['Denetim', 'Eleştirmen · kod tabanlı filtre'],
+        ['Karar', 'İnsan onayı']
       ]
     }
   };

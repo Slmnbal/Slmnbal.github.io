@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": {
-      "en": "Selman Bal – Data Analyst & Data Scientist",
-      "tr": "Selman Bal – Veri Analisti ve Veri Bilimci"
+      "en": "Selman Bal – Data Scientist & AI Engineer",
+      "tr": "Selman Bal – Veri Bilimci ve Yapay Zekâ Mühendisi"
     },
     "description": {
-      "en": "Portfolio of Selman Bal, Data Analyst and Data Scientist: SQL, Python, reporting automation and BI on large operational data, plus a flight delay forecasting project built on public data.",
-      "tr": "Veri analisti ve veri bilimci Selman Bal'ın portföyü: büyük operasyonel veride SQL, Python, rapor otomasyonu ve BI; ayrıca kamu verisiyle geliştirilmiş uçuş gecikmesi tahmini projesi."
+      "en": "Portfolio of Selman Bal: data analysis, forecasting and optimization on operational data, and an LLM agent project (IROPS recovery copilot) with tool calling, guardrails and evaluation.",
+      "tr": "Selman Bal'ın portföyü: operasyonel veride analiz, tahmin ve optimizasyon; araç çağırma, güvenlik filtresi ve değerlendirme içeren bir LLM ajanı projesi (IROPS kurtarma copilotu)."
     },
     "lang_toggle_label": {
       "en": "Türkçe",
@@ -133,8 +133,8 @@
   "hero": {
     "name": "Selman Bal",
     "eyebrow": {
-      "en": "Data Analyst · Data Scientist",
-      "tr": "Veri Analisti · Veri Bilimci"
+      "en": "Data Scientist · AI Engineer",
+      "tr": "Veri Bilimci · Yapay Zekâ Mühendisi"
     },
     "kpis": [
       {
@@ -172,7 +172,7 @@
           "en": "Flight delay model · 13.7M flights",
           "tr": "Uçuş gecikmesi modeli · 13,7M uçuş"
         },
-        "href": "#featured"
+        "href": "#projects"
       }
     ],
     "headline": {
@@ -231,119 +231,119 @@
       "tr": "Öne çıkan proje"
     },
     "title": {
-      "en": "Flight Delay Forecasting & Schedule Buffer Optimization",
-      "tr": "Flight Delay Forecasting & Schedule Buffer Optimization"
+      "en": "IROPS Recovery Copilot: LLM Agent with Deterministic Tools",
+      "tr": "IROPS Kurtarma Copilotu: Deterministik Araçlarla LLM Ajanı"
     },
     "meta_line": {
-      "en": "Personal project · 2026 · Public data: US DOT BTS and IEM METAR",
-      "tr": "Kişisel proje · 2026 · Kamu verisi: US DOT BTS ve IEM METAR"
+      "en": "Personal project · in progress · Public data: US DOT BTS · local LLM (Qwen2.5-7B)",
+      "tr": "Kişisel proje · devam ediyor · Kamu verisi: US DOT BTS · yerel LLM (Qwen2.5-7B)"
     },
     "summary": {
-      "en": "A model that estimates, two hours before departure, the risk that a flight arrives late, and an optimization step that turns that estimate into a schedule buffer decision.",
-      "tr": "Kalkıştan iki saat önce bir uçuşun geç varma riskini tahmin eden bir model ve bu tahmini tarife tamponu kararına çeviren bir optimizasyon adımı."
+      "en": "An airline disruption (IROPS) copilot. An LLM agent reads the operator's instruction, calls tools (delay forecast, MILP recovery solver, plan validator, rule retrieval) and explains the plan in English or Turkish. All arithmetic and decisions come from deterministic models and code; the final decision is human.",
+      "tr": "Havayolu aksaklık (IROPS) copilotu. LLM ajanı operatörün talimatını okur, araç çağırır (gecikme tahmini, MILP kurtarma çözücü, plan doğrulayıcı, kural araması) ve planı Türkçe ya da İngilizce açıklar. Bütün hesap ve kararlar deterministik modellerden ve koddan gelir; son karar insanındır."
     },
     "problem": {
-      "en": "How much can a forecast made two hours before departure tell us about late arrival, and can that forecast support a schedule buffer decision?",
-      "tr": "Kalkıştan iki saat önce yapılan bir tahmin geç varış hakkında ne kadar bilgi verir ve bu tahmin tarife tamponu kararını destekleyebilir mi?"
+      "en": "Can a small local LLM help an operations controller recover a disrupted schedule without inventing numbers or rules, and how do you prove it?",
+      "tr": "Küçük, yerel bir LLM, aksayan bir tarifeyi kurtarırken operasyon kontrolörüne sayı ya da kural uydurmadan yardım edebilir mi; bunu nasıl kanıtlarsın?"
     },
     "approach": {
-      "en": "LightGBM models on 13.7M flights across 30 US airports (Sep 2023 – Aug 2026), with time-based validation and leakage controls. Probabilities are calibrated and paired with conformal intervals. A newsvendor model and LP/MILP (Pyomo, HiGHS) then choose the buffer.",
-      "tr": "30 ABD havalimanında 13,7 milyon uçuş (Eyl 2023 – Ağu 2026) üzerinde LightGBM modelleri; zamana dayalı doğrulama ve sızıntı kontrolleriyle. Olasılıklar kalibre edildi ve conformal aralıklarla birlikte sunuldu. Tamponu newsvendor modeli ve LP/MILP (Pyomo, HiGHS) belirliyor."
+      "en": "Single agent with a code-controlled LangGraph flow: tool-calling coordinator, explanation, a one-pass critic, a code guardrail (numbers must trace to tool outputs, citations verified verbatim, Unicode/hidden-link checks) and human approval. Structured conversation and long-term memory, OpenTelemetry tracing to MLflow, FastAPI service. Evaluation planned before measuring: dev-only tuning, hash-locked blind sets, author-blind prompt-injection set, Wilson CIs, no LLM judge for correctness.",
+      "tr": "Kodla yönetilen LangGraph akışıyla tek ajan: araç çağıran koordinatör, açıklama, tek turluk eleştirmen, kod tabanlı güvenlik filtresi (sayılar araç çıktısına dayanmalı, atıflar birebir doğrulanır, Unicode/gizli bağlantı denetimi) ve insan onayı. Yapılandırılmış konuşma içi ve uzun süreli hafıza, OpenTelemetry ile MLflow'a izleme, FastAPI servisi. Değerlendirme ölçümden önce planlandı: ayar yalnız geliştirme kümesinde, özetle kilitli kör setler, yazarı kör istem enjeksiyonu seti, Wilson güven aralıkları, doğruluk için LLM hakemi yok."
     },
     "results": [
       {
-        "id": "accuracy",
+        "id": "runs",
         "value": {
-          "en": "0.712",
-          "tr": "0,712"
+          "en": "30",
+          "tr": "30"
         },
         "label": {
-          "en": "ROC-AUC on the final test",
-          "tr": "Son testte ROC-AUC"
+          "en": "real-model agent runs (smoke test)",
+          "tr": "gerçek modelle ajan koşusu (duman testi)"
         },
         "text": {
-          "en": "ROC-AUC 0.712 on a pre-registered, one-shot final test of 2.37M flights (Mar–Aug 2026).",
-          "tr": "Önceden kayıtlı, tek seferlik son testte (2,37 milyon uçuş, Mar–Ağu 2026) ROC-AUC 0,712."
+          "en": "Local Qwen2.5-7B with real tools on 10 development scenarios × 3 instructions; 30/30 completed. A preliminary check, not the planned evaluation.",
+          "tr": "Yerel Qwen2.5-7B ve gerçek araçlarla 10 geliştirme senaryosu × 3 talimat; 30/30 tamamlandı. Ön kontrol; planlanan değerlendirmenin yerine geçmez."
         }
       },
       {
-        "id": "baseline",
+        "id": "finding",
         "value": {
-          "en": "+0.056",
-          "tr": "+0,056"
+          "en": "0/10",
+          "tr": "0/10"
         },
         "label": {
-          "en": "vs. historical baseline",
-          "tr": "geçmişe dayalı baz kurala göre"
+          "en": "Turkish cancellation-limit instructions acted on",
+          "tr": "Türkçe iptal sınırı talimatı uygulandı"
         },
         "text": {
-          "en": "+0.056 ROC-AUC over a historical baseline rule (95% CI +0.050 to +0.061).",
-          "tr": "Geçmişe dayalı baz kurala göre +0,056 ROC-AUC (%95 güven aralığı +0,050 – +0,061)."
+          "en": "Found by the smoke test: the agent ignored a Turkish 'at most one cancellation' instruction in all 10 runs, while an English swap/cost instruction was applied in 10 of 10.",
+          "tr": "Duman testinin bulgusu: ajan Türkçe 'en fazla bir iptal' talimatını 10 koşunun hepsinde yok saydı; İngilizce takas/maliyet talimatını ise 10 koşunun 10'unda uyguladı."
         }
       },
       {
-        "id": "weather",
+        "id": "rag",
         "value": {
-          "en": "~2/3",
-          "tr": "~2/3"
+          "en": "0.80",
+          "tr": "0,80"
         },
         "label": {
-          "en": "of the gain from weather",
-          "tr": "kazanç hava bilgisinden"
+          "en": "Recall@5, rule retrieval (RAG)",
+          "tr": "Recall@5, kural araması (RAG)"
         },
         "text": {
-          "en": "About two thirds of the gain over the baseline comes from weather data.",
-          "tr": "Baz kurala göre kazancın yaklaşık üçte ikisi hava bilgisinden geliyor."
+          "en": "One-shot blind test on FAA 14 CFR Part 117 and related rules (n = 40): Recall@5 0.800, MRR@5 0.651, nDCG@5 0.661.",
+          "tr": "FAA 14 CFR Part 117 ve ilgili kurallarda tek seferlik kör test (n = 40): Recall@5 0,800, MRR@5 0,651, nDCG@5 0,661."
         }
       },
       {
-        "id": "buffer",
+        "id": "tests",
         "value": {
-          "en": "26% → 15%",
-          "tr": "%26 → %15"
+          "en": "4,800+",
+          "tr": "4.800+"
         },
         "label": {
-          "en": "late arrivals with a ~21 min buffer",
-          "tr": "~21 dk tamponla geç varış"
+          "en": "automated tests",
+          "tr": "otomatik test"
         },
         "text": {
-          "en": "On the held-out test period (Mar–Aug 2026), a ~21-minute buffer under an assumed cost ratio (a late minute costs 4 times an idle minute) lowers late arrivals from 26% to 15%.",
-          "tr": "Ayrılmış test döneminde (Mar–Ağu 2026), varsayılan bir maliyet oranıyla (bir geç dakika, bir boş dakikadan 4 kat pahalı) yaklaşık 21 dakikalık tampon geç varışları %26'dan %15'e indiriyor."
+          "en": "4,891 tests in CI; critical protections are mutation-tested (removing a guard must break a test).",
+          "tr": "CI'da 4.891 test; kritik korumalar mutasyonla sınandı (bir koruma kaldırılınca test kırılmalı)."
         }
       },
       {
-        "id": "reliability",
+        "id": "guardrail",
         "text": {
-          "en": "Calibrated probabilities and conformal delay intervals, so predictions come with an uncertainty range.",
-          "tr": "Kalibre edilmiş olasılıklar ve conformal gecikme aralıkları; tahminler bir belirsizlik aralığıyla birlikte sunuluyor."
+          "en": "In the smoke test the guardrail replaced 8 of 30 explanations with a safe, code-written template; it also showed its limit: it checks that a number exists in a tool output, not what the number means.",
+          "tr": "Duman testinde güvenlik filtresi 30 açıklamanın 8'ini güvenli, kodla yazılmış şablonla değiştirdi; sınırını da gösterdi: sayının araç çıktısında var olduğunu denetliyor, anlamını değil."
         }
       },
       {
-        "id": "engineering",
+        "id": "stack",
         "text": {
-          "en": "700+ automated tests, GitHub Actions CI and a model card.",
-          "tr": "700'den fazla otomatik test, GitHub Actions CI ve model kartı."
+          "en": "LangGraph · Ollama · Pyomo/HiGHS · ONNX retrieval · OpenTelemetry · MLflow · FastAPI · Docker · GitHub Actions.",
+          "tr": "LangGraph · Ollama · Pyomo/HiGHS · ONNX tabanlı arama · OpenTelemetry · MLflow · FastAPI · Docker · GitHub Actions."
         }
       }
     ],
     "limitations": {
-      "en": "At an equal buffer budget the model performs about the same as a simple rule, and 5 of 7 pre-set criteria were met. Both are reported in the project.",
-      "tr": "Eşit tampon bütçesinde model, basit bir kuralla yaklaşık aynı sonucu veriyor; önceden belirlenen 7 ölçütten 5'i karşılandı. İkisi de projede açıkça raporlanıyor."
+      "en": "Limitations: work in progress. No blind-test results for the agent yet; the smoke test is small. Scenarios, passengers and crew are synthetic.",
+      "tr": "Sınırlılıklar: proje devam ediyor. Ajan için henüz kör test sonucu yok; duman testi küçük. Senaryolar, yolcular ve ekipler sentetik."
     },
     "image": {
       "src": {
-        "en": "assets/featured-map-en.jpg",
-        "tr": "assets/featured-map-tr.jpg"
+        "en": "assets/featured-irops-en.png",
+        "tr": "assets/featured-irops-tr.png"
       },
       "width": 1600,
       "height": 760,
       "alt": {
-        "en": "Presentation slide: map of 30 US airports coloured by late-arrival rate (17.3%–32.5%), with route arcs from Chicago O'Hare.",
-        "tr": "Sunum slaytı: 30 ABD havalimanının geç varış oranına göre renklendirildiği harita (%17,3–%32,5) ve Chicago O'Hare'den çıkan rotalar."
+        "en": "Diagram: operator instruction, coordinator LLM calling deterministic tools (scenario, delay forecast, MILP solver, plan validator, rule retrieval), explain, critic, code guardrail, human decision; memory, tracing and evaluation notes.",
+        "tr": "Diyagram: operatör talimatı, deterministik araçları (senaryo, gecikme tahmini, MILP çözücü, plan doğrulayıcı, kural araması) çağıran koordinatör LLM, açıklama, eleştirmen, kod tabanlı güvenlik filtresi, insan kararı; hafıza, izleme ve değerlendirme notları."
       },
       "caption": {
-        "en": "Slide from the project presentation: late-arrival rates by airport.",
-        "tr": "Proje sunumundan bir slayt: havalimanlarına göre geç varış oranları."
+        "en": "Agent flow: the LLM coordinates and explains; tools and code compute and check.",
+        "tr": "Ajan akışı: LLM koordine eder ve açıklar; araçlar ve kod hesaplar ve denetler."
       }
     },
     "disclaimer": {
@@ -352,44 +352,20 @@
     },
     "links": [
       {
-        "id": "demo",
-        "label": {
-          "en": "Demo",
-          "tr": "Demo"
-        },
-        "href": "https://huggingface.co/spaces/balselman/flight-delay-explorer"
-      },
-      {
-        "id": "presentation",
-        "label": {
-          "en": "Presentation",
-          "tr": "Sunum"
-        },
-        "href": "https://slmnbal.github.io/flight-delay-forecasting/sunum/"
-      },
-      {
         "id": "code",
         "label": {
           "en": "Code",
           "tr": "Kod"
         },
-        "href": "https://github.com/Slmnbal/flight-delay-forecasting"
+        "href": "https://github.com/Slmnbal/irops-copilot"
       },
       {
         "id": "results",
         "label": {
-          "en": "Results site",
-          "tr": "Sonuç sitesi"
+          "en": "Evaluation & results",
+          "tr": "Değerlendirme ve sonuçlar"
         },
-        "href": "https://slmnbal.github.io/flight-delay-forecasting/"
-      },
-      {
-        "id": "model",
-        "label": {
-          "en": "Model",
-          "tr": "Model"
-        },
-        "href": "https://huggingface.co/balselman/flight-delay-forecasting"
+        "href": "https://github.com/Slmnbal/irops-copilot#evaluation"
       }
     ]
   },
@@ -400,6 +376,88 @@
     }
   },
   "projects": [
+    {
+      "id": "flight-delay",
+      "title": {
+        "en": "Flight Delay Forecasting & Schedule Buffer Optimization",
+        "tr": "Flight Delay Forecasting & Schedule Buffer Optimization"
+      },
+      "role": {
+        "en": "Personal project · 2026",
+        "tr": "Kişisel proje · 2026"
+      },
+      "summary": {
+        "en": "A model that estimates, two hours before departure, the risk that a flight arrives late, and an optimization step that turns that estimate into a schedule buffer decision.",
+        "tr": "Kalkıştan iki saat önce bir uçuşun geç varma riskini tahmin eden bir model ve bu tahmini tarife tamponu kararına çeviren bir optimizasyon adımı."
+      },
+      "evidence": [
+        {
+          "en": "ROC-AUC 0.712 on a pre-registered, one-shot final test of 2.37M flights (Mar–Aug 2026).",
+          "tr": "Önceden kayıtlı, tek seferlik son testte (2,37 milyon uçuş, Mar–Ağu 2026) ROC-AUC 0,712."
+        },
+        {
+          "en": "+0.056 ROC-AUC over a historical baseline rule (95% CI +0.050 to +0.061).",
+          "tr": "Geçmişe dayalı baz kurala göre +0,056 ROC-AUC (%95 güven aralığı +0,050 – +0,061)."
+        },
+        {
+          "en": "On the held-out test period (Mar–Aug 2026), a ~21-minute buffer under an assumed cost ratio (a late minute costs 4 times an idle minute) lowers late arrivals from 26% to 15%.",
+          "tr": "Ayrılmış test döneminde (Mar–Ağu 2026), varsayılan bir maliyet oranıyla (bir geç dakika, bir boş dakikadan 4 kat pahalı) yaklaşık 21 dakikalık tampon geç varışları %26'dan %15'e indiriyor."
+        }
+      ],
+      "skills": [
+        "Python",
+        "LightGBM",
+        "scikit-learn",
+        {
+          "en": "Conformal prediction",
+          "tr": "Conformal tahmin"
+        },
+        "Pyomo",
+        "HiGHS"
+      ],
+      "links": [
+        {
+          "id": "demo",
+          "label": {
+            "en": "Demo",
+            "tr": "Demo"
+          },
+          "href": "https://huggingface.co/spaces/balselman/flight-delay-explorer"
+        },
+        {
+          "id": "presentation",
+          "label": {
+            "en": "Presentation",
+            "tr": "Sunum"
+          },
+          "href": "https://slmnbal.github.io/flight-delay-forecasting/sunum/"
+        },
+        {
+          "id": "code",
+          "label": {
+            "en": "Code",
+            "tr": "Kod"
+          },
+          "href": "https://github.com/Slmnbal/flight-delay-forecasting"
+        },
+        {
+          "id": "results",
+          "label": {
+            "en": "Results site",
+            "tr": "Sonuç sitesi"
+          },
+          "href": "https://slmnbal.github.io/flight-delay-forecasting/"
+        },
+        {
+          "id": "model",
+          "label": {
+            "en": "Model",
+            "tr": "Model"
+          },
+          "href": "https://huggingface.co/balselman/flight-delay-forecasting"
+        }
+      ]
+    },
     {
       "id": "bedas-reporting",
       "title": {
@@ -830,11 +888,7 @@
         {
           "name": "MS Project"
         }
-      ],
-      "note": {
-        "en": "Language: English (Advanced)",
-        "tr": "Dil: İngilizce (ileri)"
-      }
+      ]
     }
   ],
   "education_section": {
